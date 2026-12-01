@@ -84,7 +84,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-3.5 group"
+          className="flex shrink-0 items-center gap-3.5 group"
           onClick={() => setMobileOpen(false)}
         >
           <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-black shadow-md transition-transform group-hover:scale-105 sm:h-13 sm:w-13">
@@ -96,7 +96,7 @@ export function Navbar() {
               priority
             />
           </div>
-          <div>
+          <div className="whitespace-nowrap">
             <span className="block font-display text-2xl font-semibold leading-none tracking-wide text-white sm:text-3xl">
               Sussma&apos;s
             </span>
@@ -108,7 +108,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-5 lg:flex xl:gap-7"
+          className="hidden items-center gap-4 lg:flex xl:gap-7"
         >
           {NAV_LINKS.map((link) => {
             const isActive =
@@ -119,7 +119,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap text-[13px] font-medium transition-colors xl:text-sm ${
                   isActive
                     ? "text-gold-light"
                     : "text-white/85 hover:text-gold-light"
@@ -131,13 +131,13 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={() => openBooking({ mode: "salon" })}
-            className="hidden items-center gap-2 rounded-full bg-magenta px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-rose-glow sm:inline-flex cursor-pointer"
+            className="hidden whitespace-nowrap items-center gap-2 rounded-full bg-magenta px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-rose-glow sm:inline-flex xl:px-5 xl:text-sm cursor-pointer"
           >
-            <CalendarHeart className="h-4 w-4" />
+            <CalendarHeart className="h-4 w-4 shrink-0" />
             Book Appointment
           </button>
 
