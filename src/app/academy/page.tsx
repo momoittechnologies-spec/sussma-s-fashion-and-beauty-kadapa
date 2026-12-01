@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { CheckCircle2, GraduationCap, ShieldCheck } from "lucide-react";
+import { BUSINESS } from "@/data/business";
+import { ACADEMY_COURSES, ACADEMY_PILLARS } from "@/data/academy";
+import { InquiryButton } from "@/components/InquiryButton";
+
+export const metadata: Metadata = {
+  title: "Beauty & Fashion Designing Academy in Kadapa",
+  description: `Ladies-only training academy at ${BUSINESS.name} in Viswanathapuram, Kadapa. Courses in beauty salon services, advanced haircuts, and fashion designing.`,
+};
+
+export default function AcademyPage() {
+  return (
+    <>
+      <section className="bg-obsidian py-14 text-white sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-3xl space-y-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-4 py-1.5 text-xs font-semibold text-gold-light">
+              <GraduationCap className="h-4 w-4" />
+              Ladies-Only Academy · Viswanathapuram, Kadapa
+            </span>
+            <h1 className="font-display text-4xl font-semibold sm:text-6xl">
+              Learn Professional Beauty, Hair &amp; Fashion Designing
+            </h1>
+            <p className="text-base leading-relaxed text-white/80 sm:text-lg">
+              Build practical, income-ready artistry in a supportive ladies-only
+              environment. Whether you want to work in an upscale salon or launch
+              your own beauty studio or boutique in Kadapa, our structured
+              programs guide you step by step.
+            </p>
+            <div className="pt-2">
+              <InquiryButton
+                mode="academy"
+                className="inline-flex items-center gap-2 rounded-full bg-magenta px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-rose-glow"
+              >
+                <GraduationCap className="h-4 w-4" />
+                Request Batch &amp; Fee Details
+              </InquiryButton>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {ACADEMY_PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="rounded-2xl border border-white/10 bg-white/5 p-5"
+              >
+                <ShieldCheck className="h-5 w-5 text-gold-light" />
+                <h2 className="mt-3 font-display text-2xl font-semibold">
+                  {pillar.title}
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/75">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed Course Syllabi */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6">
+          {ACADEMY_COURSES.map((course, index) => (
+            <article
+              key={course.id}
+              className="grid overflow-hidden rounded-[2rem] border border-blush-deep bg-white shadow-sm lg:grid-cols-12"
+            >
+              <div
+                className={`relative min-h-[260px] bg-obsidian lg:col-span-5 ${
+                  index % 2 === 1 ? "lg:order-2" : ""
+                }`}
+              >
+                <Image
+                  src={course.image}
+                  alt={course.title}
+                  fill
+                  className="object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
+                <span className="absolute left-5 top-5 rounded-full border border-gold/50 bg-obsidian/90 px-3.5 py-1 text-xs font-semibold text-gold-light">
+                  {course.badge}
+                </span>
+              </div>
+
+              <div className="space-y-5 p-6 sm:p-10 lg:col-span-7">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-magenta">
+                    {course.duration} · {course.format}
+                  </p>
+                  <h2 className="mt-1.5 font-display text-3xl font-semibold text-ink sm:text-4xl">
+                    {course.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {course.description}
+                  </p>
+                </div>
+
+                <div className="grid gap-6 border-t border-blush pt-5 sm:grid-cols-2">
+                  <div>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
+                      What You Will Learn
+                    </h3>
+                    <ul className="mt-3 space-y-2">
+                      {course.modules.map((mod) => (
+                        <li
+                          key={mod}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-ink/85"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-magenta" />
+                          <span>{mod}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
+                      Career Outcomes
+                    </h3>
+                    <ul className="mt-3 space-y-2">
+                      {course.outcomes.map((out) => (
+                        <li
+                          key={out}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-ink/85"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+                          <span>{out}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <InquiryButton
+                      mode="academy"
+                      item={course.title}
+                      className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-obsidian px-5 py-3 text-sm font-semibold text-gold-light transition hover:bg-magenta hover:text-white"
+                    >
+                      Enquire for {course.title}
+                    </InquiryButton>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

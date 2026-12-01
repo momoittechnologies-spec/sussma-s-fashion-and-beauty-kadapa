@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { BUSINESS } from "@/data/business";
+import { JsonLd } from "@/components/JsonLd";
+import { BookingProvider } from "@/components/BookingContext";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { BookingDrawer } from "@/components/BookingDrawer";
+import { MobileActionBar } from "@/components/MobileActionBar";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-cormorant",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://sussmasfashionbeauty.in"),
+  title: {
+    default: `${BUSINESS.name} | Ladies Beauty Salon & Academy in Kadapa`,
+    template: `%s | ${BUSINESS.name}`,
+  },
+  description: BUSINESS.description,
+  keywords: [
+    "Sussma's Fashion & Beauty",
+    "Sushma's Beauty Saloon Kadapa",
+    "Ladies beauty parlour Viswanathapuram Kadapa",
+    "Bridal makeup artist in Kadapa",
+    "Beauty academy Kadapa",
+    "Fashion designing course Kadapa",
+    "Bhakarapeta Utukuru salon",
+  ],
+  openGraph: {
+    title: `${BUSINESS.name} — Ladies-Only Salon & Academy, Kadapa`,
+    description: BUSINESS.description,
+    type: "website",
+    locale: "en_IN",
+    images: ["/images/bridal-muhurtham.jpg"],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${jakarta.variable}`}
+    >
+      <body className="min-h-screen bg-ivory text-ink antialiased">
+        <JsonLd />
+        <BookingProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <MobileActionBar />
+          <BookingDrawer />
+        </BookingProvider>
+      </body>
+    </html>
+  );
+}
