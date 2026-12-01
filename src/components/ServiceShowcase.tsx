@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { CalendarHeart, Check, Clock, Sparkles } from "lucide-react";
+import { CalendarHeart, Check, Clock, Plus, Sparkles } from "lucide-react";
 import {
   SALON_SERVICES,
   SERVICE_CATEGORIES,
@@ -17,7 +17,7 @@ export function ServiceShowcase({
 }) {
   const [activeCategory, setActiveCategory] =
     useState<ServiceCategoryId>(defaultCategory);
-  const { openBooking } = useBooking();
+  const { openBooking, selectedItems, toggleQueuedItem } = useBooking();
 
   const currentCategory =
     SERVICE_CATEGORIES.find((c) => c.id === activeCategory) ??
@@ -39,9 +39,8 @@ export function ServiceShowcase({
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted">
-            Every appointment includes an unhurried consultation with friendly
-            stylists in a comfortable, private setting. Select any treatment to
-            reserve your preferred slot.
+            Select a category to explore treatments, add multiple services to
+            your visit list, or book directly via WhatsApp.
           </p>
         </div>
 
@@ -53,6 +52,9 @@ export function ServiceShowcase({
         >
           {SERVICE_CATEGORIES.map((cat) => {
             const active = cat.id === activeCategory;
+            const count = SALON_SERVICES.filter(
+              (s) => s.category === cat.id
+            ).length;
             return (
               <button
                 key={cat.id}
@@ -60,13 +62,22 @@ export function ServiceShowcase({
                 aria-selected={active}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition cursor-pointer ${
                   active
                     ? "bg-magenta text-white shadow-md shadow-magenta/20"
                     : "border border-blush-deep bg-white text-ink/80 hover:border-magenta/40 hover:text-magenta"
                 }`}
               >
-                {cat.label}
+                <span>{cat.label}</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] ${
+                    active
+                      ? "bg-white/20 text-white"
+                      : "bg-blush text-magenta"
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
@@ -113,60 +124,94 @@ export function ServiceShowcase({
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-            {services.map((service) => (
-              <article
-                key={service.id}
-                className="flex flex-col justify-between rounded-3xl border border-blush-deep bg-white p-6 shadow-sm transition hover:border-gold/50 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-2xl font-semibold text-ink">
-                      {service.name}
-                    </h3>
-                    {service.popular && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-blush px-2.5 py-1 text-[11px] font-semibold text-magenta">
-                        <Sparkles className="h-3 w-3" />
-                        Client Favorite
-                      </span>
-                    )}
+            {services.map((service) => {
+              const isQueued = selectedItems.includes(service.name);
+              return (
+                <article
+                  key={service.id}
+                  className={`flex flex-col justify-between rounded-3xl border bg-white p-6 shadow-sm transition hover:shadow-md ${
+                    isQueued
+                      ? "border-magenta/50 ring-2 ring-magenta/10"
+                      : "border-blush-deep hover:border-gold/50"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-display text-2xl font-semibold text-ink">
+                        {service.name}
+                      </h3>
+                      {service.popular && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-blush px-2.5 py-1 text-[11px] font-semibold text-magenta">
+                          <Sparkles className="h-3 w-3" />
+                          Favorite
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+                      <Clock className="h-3.5 w-3.5 text-gold" />
+                      Typical session: {service.duration}
+                    </p>
+
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      {service.summary}
+                    </p>
+
+                    <ul className="mt-4 space-y-1.5 border-t border-blush pt-4">
+                      {service.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2 text-xs font-medium text-ink/85"
+                        >
+                          <Check className="h-3.5 w-3.5 shrink-0 text-magenta" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-muted">
-                    <Clock className="h-3.5 w-3.5 text-gold" />
-                    Typical session: {service.duration}
-                  </p>
+                  <div className="mt-6 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openBooking({
+                          mode:
+                            service.category === "bridal" ? "bridal" : "salon",
+                          item: service.name,
+                        })
+                      }
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-magenta/30 bg-blush/60 px-4 py-2.5 text-sm font-semibold text-magenta transition hover:bg-magenta hover:text-white cursor-pointer"
+                    >
+                      Enquire &amp; Book Slot
+                    </button>
 
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {service.summary}
-                  </p>
-
-                  <ul className="mt-4 space-y-1.5 border-t border-blush pt-4">
-                    {service.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2 text-xs font-medium text-ink/85"
-                      >
-                        <Check className="h-3.5 w-3.5 shrink-0 text-magenta" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    openBooking({
-                      mode: service.category === "bridal" ? "bridal" : "salon",
-                      item: service.name,
-                    })
-                  }
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-magenta/30 bg-blush/60 px-4 py-2.5 text-sm font-semibold text-magenta transition hover:bg-magenta hover:text-white cursor-pointer"
-                >
-                  Enquire &amp; Book Slot
-                </button>
-              </article>
-            ))}
+                    <button
+                      type="button"
+                      onClick={() => toggleQueuedItem(service.name)}
+                      aria-label={
+                        isQueued
+                          ? `Remove ${service.name} from visit`
+                          : `Add ${service.name} to visit`
+                      }
+                      title={
+                        isQueued ? "Added to visit list" : "Add to visit list"
+                      }
+                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition cursor-pointer ${
+                        isQueued
+                          ? "border-magenta bg-magenta text-white"
+                          : "border-blush-deep bg-white text-ink/70 hover:border-magenta hover:text-magenta"
+                      }`}
+                    >
+                      {isQueued ? (
+                        <Check className="h-4 w-4" />
+                      ) : (
+                        <Plus className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

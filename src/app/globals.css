@@ -6,14 +6,14 @@
 
   --color-ivory: #fff9fb;
   --color-blush: #fdf2f6;
-  --color-blush-deep: #f8e3eb;
+  --color-blush-deep: #f6dde7;
   --color-obsidian: #12090e;
   --color-plum: #24111a;
   --color-magenta: #c8004e;
   --color-magenta-dark: #9e003d;
   --color-rose-glow: #e0115f;
   --color-gold: #d4af37;
-  --color-gold-light: #f0cf7b;
+  --color-gold-light: #f3d57a;
   --color-ink: #1f1419;
   --color-muted: #655059;
 }
@@ -30,12 +30,45 @@ body {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #f3d57a 0%, #d4af37 45%, #fae49c 100%);
+  background: linear-gradient(135deg, #f7df94 0%, #d4af37 48%, #fbeaa8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.gold-border-glow {
-  border-color: rgba(212, 175, 55, 0.35);
+.gold-medallion {
+  background: radial-gradient(circle at 30% 25%, #fff2be 0%, #f0cf7b 35%, #d4af37 72%, #a37817 100%);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Custom subtle scrollbars for drawers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fdf2f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 0, 78, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 0, 78, 0.45);
 }

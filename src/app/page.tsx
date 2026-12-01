@@ -12,10 +12,10 @@ import {
   Star,
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
-import { BRIDAL_JOURNEY } from "@/data/services";
 import { InquiryButton } from "@/components/InquiryButton";
 import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { StudentPackagesSection } from "@/components/StudentPackagesSection";
+import { BridalSpotlight } from "@/components/BridalSpotlight";
 import { AcademySection } from "@/components/AcademySection";
 import { LookbookGallery } from "@/components/LookbookGallery";
 import { ReviewsSection } from "@/components/ReviewsSection";
@@ -34,7 +34,7 @@ export default function HomePage() {
               <ShieldCheck className="h-4 w-4" />
               <span>{BUSINESS.ladiesOnlyBadge}</span>
               <span className="text-white/40">•</span>
-              <span>Kadapa</span>
+              <span>Proprietor: {BUSINESS.proprietor}</span>
             </div>
 
             <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
@@ -47,7 +47,7 @@ export default function HomePage() {
               <strong className="font-semibold text-white">
                 Sussma&apos;s Fashion &amp; Beauty
               </strong>{" "}
-              in Viswanathapuram, Kadapa—a serene, ladies-only salon for hair,
+              in Vishwanathapuram, Kadapa—a serene, ladies-only salon for hair,
               skin, spa, mehndi, and bespoke bridal makeovers, alongside a
               hands-on beauty &amp; fashion academy.
             </p>
@@ -105,6 +105,12 @@ export default function HomePage() {
           {/* Hero Visual Card */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md">
+              {/* Floating Rating Badge */}
+              <div className="absolute -left-3 top-6 z-10 hidden items-center gap-2 rounded-full border border-gold/50 bg-obsidian/90 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md sm:inline-flex">
+                <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+                <span>4.9★ Rated in Kadapa</span>
+              </div>
+
               <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-gold/40 bg-plum shadow-2xl">
                 <Image
                   src="/images/hero-bridal.jpg"
@@ -135,6 +141,41 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick-Intent Jump Strip */}
+        <div className="border-t border-white/10 bg-black/35">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs sm:px-6">
+            <span className="font-semibold uppercase tracking-widest text-gold-light">
+              Quick Jump:
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="#services"
+                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-medium text-white/90 transition hover:border-gold/50 hover:text-gold-light"
+              >
+                Salon Rituals
+              </a>
+              <a
+                href="#student-packages"
+                className="rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 font-semibold text-gold-light transition hover:bg-gold hover:text-obsidian"
+              >
+                Student Deals (from ₹599)
+              </a>
+              <Link
+                href="/bridal"
+                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-medium text-white/90 transition hover:border-gold/50 hover:text-gold-light"
+              >
+                Bridal Studio
+              </Link>
+              <a
+                href="#academy"
+                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-medium text-white/90 transition hover:border-gold/50 hover:text-gold-light"
+              >
+                Beauty &amp; Fashion Academy
+              </a>
             </div>
           </div>
         </div>
@@ -191,74 +232,8 @@ export default function HomePage() {
       {/* Student Packages */}
       <StudentPackagesSection />
 
-      {/* Bridal Spotlight Band */}
-      <section className="bg-obsidian py-16 text-white sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-gold/35 shadow-2xl">
-              <Image
-                src="/images/bridal-muhurtham.jpg"
-                alt="Traditional Telugu Muhurtham Bridal Makeup in Kadapa"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-6 lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
-              Bridal Studio · Kadapa
-            </p>
-            <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              Timeless Telugu Muhurtham &amp; Reception Bridal Makeovers
-            </h2>
-            <p className="text-base leading-relaxed text-white/75">
-              From early-morning <em>Muhurtham</em> rituals to vibrant{" "}
-              <em>Pellikooturu</em> mornings and evening receptions, our bridal
-              team delivers sweat-resistant, skin-true artistry paired with
-              neatly pleated Kanjivaram sarees, temple jewellery placement, and
-              fresh floral <em>jadai</em> styling.
-            </p>
-
-            <div className="grid gap-4 pt-2 sm:grid-cols-3">
-              {BRIDAL_JOURNEY.map((step) => (
-                <div
-                  key={step.phase}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-4"
-                >
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-light">
-                    {step.phase}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/70">
-                    {step.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-3.5 pt-2">
-              <InquiryButton
-                mode="bridal"
-                item="Signature Telugu Muhurtham Bridal"
-                className="inline-flex items-center gap-2 rounded-full bg-magenta px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-rose-glow"
-              >
-                <Sparkles className="h-4 w-4" />
-                Book Bridal Consultation
-              </InquiryButton>
-              <Link
-                href="/bridal"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-6 py-3.5 text-sm font-semibold text-gold-light transition hover:bg-white/5"
-              >
-                Explore Bridal Experience
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Interactive Bridal Spotlight */}
+      <BridalSpotlight />
 
       {/* Academy Hub */}
       <AcademySection showExploreLink />

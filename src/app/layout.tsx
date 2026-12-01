@@ -8,6 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BookingDrawer } from "@/components/BookingDrawer";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { FloatingConcierge } from "@/components/FloatingConcierge";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -63,6 +64,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
           <MobileActionBar />
+          <FloatingConcierge />
           <BookingDrawer />
         </BookingProvider>
       </body>
