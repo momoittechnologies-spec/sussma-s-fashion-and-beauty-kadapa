@@ -171,7 +171,8 @@ export function Footer() {
                 {BUSINESS.address.landmark}
               </span>
               <span className="font-medium text-gold-light">
-                Bakarapeta, Kadapa – 516004
+                {BUSINESS.address.locality}, {BUSINESS.address.city} –{" "}
+                {BUSINESS.address.postalCode}
               </span>
             </div>
           </div>

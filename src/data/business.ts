@@ -11,13 +11,13 @@ export const BUSINESS = {
     doorNo: "101/147",
     street: "101/147, Vishwanathapuram",
     landmark: "Near Yerramukka Palli Railway Gate",
-    locality: "Bakarapeta",
+    locality: "Bhakarapeta",
     city: "Kadapa",
     state: "AP",
     stateFull: "Andhra Pradesh",
     postalCode: "516004",
     country: "India",
-    full: "101/147, Vishwanathapuram, Near Yerramukka Palli Railway Gate, Bakarapeta, Kadapa, AP - 516004",
+    full: "101/147, Vishwanathapuram, Near Yerramukka Palli Railway Gate, Bhakarapeta, Kadapa, AP - 516004",
   },
   hours: {
     display: "Monday – Sunday, 10:00 AM – 8:00 PM",
@@ -38,9 +38,9 @@ export const BUSINESS = {
   links: {
     googleProfile: "https://www.google.com/search?kgmid=%2Fg%2F11zz5cl2b8",
     googleMapsDirections:
-      "https://www.google.com/maps/search/?api=1&query=101%2F147+Vishwanathapuram+Near+Yerramukka+Palli+Railway+Gate+Bakarapeta+Kadapa+516004",
+      "https://www.google.com/maps/search/?api=1&query=101%2F147+Vishwanathapuram+Near+Yerramukka+Palli+Railway+Gate+Bhakarapeta+Kadapa+516004",
     googleMapsEmbed:
-      "https://maps.google.com/maps?q=Vishwanathapuram,+Near+Yerramukka+Palli+Railway+Gate,+Bakarapeta,+Kadapa,+Andhra+Pradesh+516004&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=Vishwanathapuram,+Near+Yerramukka+Palli+Railway+Gate,+Bhakarapeta,+Kadapa,+Andhra+Pradesh+516004&t=&z=15&ie=UTF8&iwloc=&output=embed",
     instagram: "https://www.instagram.com/sussmas.fashion.beauty.saloon/",
     instagramHandle: "@sussmas.fashion.beauty.saloon",
     reels: [
