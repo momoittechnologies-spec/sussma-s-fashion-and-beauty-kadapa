@@ -37,6 +37,7 @@ export const BUSINESS = {
   },
   links: {
     googleProfile: "https://www.google.com/search?kgmid=%2Fg%2F11zz5cl2b8",
+    reviewSmartUrl: "https://www.reviewsmart.online/r/sushmas-fashion-beauty",
     googleMapsDirections:
       "https://www.google.com/maps/search/?api=1&query=101%2F147+Vishwanathapuram+Near+Yerramukka+Palli+Railway+Gate+Bhakarapeta+Kadapa+516004",
     googleMapsEmbed:

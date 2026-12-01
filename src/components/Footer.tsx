@@ -304,6 +304,19 @@ export function Footer() {
                 </span>
               </a>
 
+              <a
+                href={BUSINESS.links.reviewSmartUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-gold/10 px-3.5 py-2.5 text-xs font-semibold text-gold-light transition hover:bg-gold hover:text-obsidian"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Star className="h-3.5 w-3.5 fill-current" />
+                  Rate Us via ReviewSmart AI
+                </span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+
               <div className="space-y-2 pt-1">
                 {BUSINESS.links.reels.map((reel) => (
                   <a
