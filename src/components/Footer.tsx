@@ -286,7 +286,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Social & Reels Column */}
+          {/* Follow & Connect Column */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
               Follow &amp; Connect
@@ -316,21 +316,6 @@ export function Footer() {
                 </span>
                 <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
-
-              <div className="space-y-2 pt-1">
-                {BUSINESS.links.reels.map((reel) => (
-                  <a
-                    key={reel.id}
-                    href={reel.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 text-xs text-white/70 hover:text-gold-light"
-                  >
-                    <span className="truncate">▶ {reel.title}</span>
-                    <ExternalLink className="h-3 w-3 shrink-0" />
-                  </a>
-                ))}
-              </div>
             </div>
           </div>
         </div>
