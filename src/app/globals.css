@@ -55,6 +55,27 @@ body {
   animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes luxuryMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-luxury-marquee {
+  width: max-content;
+  animation: luxuryMarquee 36s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-luxury-marquee {
+    animation: none;
+  }
+}
+
 /* Custom subtle scrollbars for drawers */
 ::-webkit-scrollbar {
   width: 8px;

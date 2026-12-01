@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { InquiryButton } from "@/components/InquiryButton";
+import { LuxuryMarquee } from "@/components/LuxuryMarquee";
 import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { StudentPackagesSection } from "@/components/StudentPackagesSection";
 import { BridalSpotlight } from "@/components/BridalSpotlight";
@@ -180,6 +181,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Luxury Editorial Marquee */}
+      <LuxuryMarquee />
 
       {/* Why Ladies in Kadapa Choose Sussma's */}
       <section className="border-b border-blush-deep bg-white py-10">
