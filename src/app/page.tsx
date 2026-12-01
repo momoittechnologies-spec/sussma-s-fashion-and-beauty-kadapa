@@ -113,8 +113,8 @@ export default function HomePage() {
 
               <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-gold/40 bg-plum shadow-2xl">
                 <Image
-                  src="/images/hero-bridal.jpg"
-                  alt="Glamorous South Indian beauty makeover at Sussma's Fashion & Beauty Kadapa"
+                  src="/images/hero-beauty.jpg"
+                  alt="Radiant ivory and gold beauty makeover at Sussma's Fashion & Beauty Kadapa"
                   fill
                   priority
                   className="object-cover"
