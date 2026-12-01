@@ -84,10 +84,10 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3.5 group"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-black shadow-md transition-transform group-hover:scale-105">
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-black shadow-md transition-transform group-hover:scale-105 sm:h-13 sm:w-13">
             <Image
               src="/images/logo.jpg"
               alt="Sussma's Fashion & Beauty Logo"
@@ -96,11 +96,11 @@ export function Navbar() {
               priority
             />
           </div>
-          <div className="leading-tight">
-            <span className="block font-display text-xl font-semibold tracking-wide text-white sm:text-2xl">
+          <div>
+            <span className="block font-display text-2xl font-semibold leading-none tracking-wide text-white sm:text-3xl">
               Sussma&apos;s
             </span>
-            <span className="block text-[11px] uppercase tracking-[0.2em] text-gold-light">
+            <span className="mt-1 block text-[11px] uppercase tracking-[0.22em] text-gold-light sm:text-xs">
               Fashion &amp; Beauty
             </span>
           </div>
@@ -108,7 +108,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-5 lg:flex xl:gap-7"
         >
           {NAV_LINKS.map((link) => {
             const isActive =
