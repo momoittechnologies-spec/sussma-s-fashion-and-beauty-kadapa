@@ -322,12 +322,23 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright & Location Strip */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/20 pt-6 text-center text-xs text-white/55 sm:flex-row sm:text-left">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/20 pt-6 text-center text-xs text-white/55 lg:flex-row lg:text-left">
           <p>
             © {new Date().getFullYear()} {BUSINESS.name} · Proprietor:{" "}
             <span className="text-white/80">{BUSINESS.proprietor}</span>
           </p>
           <p>{BUSINESS.address.full}</p>
+          <p>
+            Powered by{" "}
+            <a
+              href="https://www.momoittechnologies.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold-light transition hover:text-white hover:underline"
+            >
+              MOMO IT TECHNOLOGIES
+            </a>
+          </p>
         </div>
       </div>
     </footer>
