@@ -23,7 +23,7 @@ export function Footer() {
   return (
     <footer
       id="visit"
-      className="relative overflow-hidden border-t border-gold/30 bg-obsidian pb-28 pt-16 text-white sm:pb-12 sm:pt-20"
+      className="relative overflow-hidden border-t border-gold/30 bg-obsidian pb-28 pt-16 text-white sm:pb-24 sm:pt-20"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute -left-32 top-16 h-80 w-80 rounded-full bg-magenta/15 blur-3xl" />
