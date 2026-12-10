@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     template: `%s | ${BUSINESS.name}`,
   },
   description: BUSINESS.description,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Sussma's Fashion & Beauty",
     "Sushma's Beauty Saloon Kadapa",
@@ -45,6 +48,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: ["/images/bridal-muhurtham.jpg"],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BUSINESS.name} — Ladies-Only Salon & Academy, Kadapa`,
+    description: BUSINESS.description,
+    images: ["/images/hero-beauty.jpg"],
+  },
 };
 
 export default function RootLayout({
@@ -58,10 +67,16 @@ export default function RootLayout({
       className={`${cormorant.variable} ${jakarta.variable}`}
     >
       <body className="min-h-screen bg-ivory text-ink antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:border focus:border-gold focus:bg-obsidian focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-gold-light focus:shadow-xl"
+        >
+          Skip to content
+        </a>
         <JsonLd />
         <BookingProvider>
           <Navbar />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
           <MobileActionBar />
           <FloatingConcierge />

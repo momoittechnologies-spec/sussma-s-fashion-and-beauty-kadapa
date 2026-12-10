@@ -7,6 +7,7 @@ export type InquiryMode = "salon" | "bridal" | "academy";
 interface BookingContextValue {
   isOpen: boolean;
   mode: InquiryMode;
+  setMode: (mode: InquiryMode) => void;
   selectedItems: string[];
   openBooking: (options?: { mode?: InquiryMode; item?: string }) => void;
   toggleQueuedItem: (item: string) => void;
@@ -52,6 +53,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       value={{
         isOpen,
         mode,
+        setMode,
         selectedItems,
         openBooking,
         toggleQueuedItem,

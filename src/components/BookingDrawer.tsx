@@ -16,7 +16,7 @@ import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
 import { SALON_SERVICES } from "@/data/services";
 import { ACADEMY_COURSES } from "@/data/academy";
 import { STUDENT_PACKAGES } from "@/data/studentPackages";
-import { InquiryMode, useBooking } from "./BookingContext";
+import { useBooking } from "./BookingContext";
 
 const TIME_SLOTS = [
   "10:00 AM – 12:00 PM",
@@ -29,6 +29,7 @@ export function BookingDrawer() {
   const {
     isOpen,
     mode,
+    setMode,
     selectedItems,
     toggleQueuedItem,
     removeQueuedItem,
@@ -36,17 +37,12 @@ export function BookingDrawer() {
     closeBooking,
   } = useBooking();
 
-  const [activeTab, setActiveTab] = useState<InquiryMode>("salon");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
   const [timeSlot, setTimeSlot] = useState(TIME_SLOTS[0]);
   const [pickerValue, setPickerValue] = useState("");
   const [notes, setNotes] = useState("");
-
-  useEffect(() => {
-    setActiveTab(mode);
-  }, [mode, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -56,6 +52,8 @@ export function BookingDrawer() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, closeBooking]);
+
+  const activeTab = mode;
 
   const topicOptions =
     activeTab === "academy"
@@ -71,20 +69,17 @@ export function BookingDrawer() {
           ),
         ];
 
-  useEffect(() => {
-    if (!topicOptions.includes(pickerValue)) {
-      setPickerValue(topicOptions[0] ?? "");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab]);
-
   if (!isOpen) return null;
+
+  const activePickerValue = topicOptions.includes(pickerValue)
+    ? pickerValue
+    : (topicOptions[0] ?? "");
 
   const effectiveSelection =
     selectedItems.length > 0
       ? selectedItems
-      : pickerValue
-      ? [pickerValue]
+      : activePickerValue
+      ? [activePickerValue]
       : [];
 
   const buildMessage = () => {
@@ -156,7 +151,7 @@ export function BookingDrawer() {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => setMode(tab.id)}
                 className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition cursor-pointer ${
                   active
                     ? "bg-magenta text-white shadow-sm"
@@ -220,7 +215,7 @@ export function BookingDrawer() {
             </label>
             <div className="flex gap-2">
               <select
-                value={pickerValue}
+                value={activePickerValue}
                 onChange={(e) => setPickerValue(e.target.value)}
                 className="w-full rounded-xl border border-blush-deep bg-white px-3.5 py-3 text-sm font-medium text-ink focus:border-magenta focus:outline-none"
               >
@@ -233,8 +228,11 @@ export function BookingDrawer() {
               <button
                 type="button"
                 onClick={() => {
-                  if (pickerValue && !selectedItems.includes(pickerValue)) {
-                    toggleQueuedItem(pickerValue);
+                  if (
+                    activePickerValue &&
+                    !selectedItems.includes(activePickerValue)
+                  ) {
+                    toggleQueuedItem(activePickerValue);
                   }
                 }}
                 title="Add to selection"

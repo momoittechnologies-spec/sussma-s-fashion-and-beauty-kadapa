@@ -1,4 +1,5 @@
 import { BUSINESS } from "@/data/business";
+import { FAQ_ITEMS } from "@/data/faq";
 
 export function JsonLd() {
   const schema = {
@@ -68,6 +69,18 @@ export function JsonLd() {
           addressCountry: "IN",
         },
         sameAs: [BUSINESS.links.instagram],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sussmasfashionbeauty.in/#faq",
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
     ],
   };

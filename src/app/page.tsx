@@ -18,8 +18,12 @@ import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { StudentPackagesSection } from "@/components/StudentPackagesSection";
 import { BridalSpotlight } from "@/components/BridalSpotlight";
 import { AcademySection } from "@/components/AcademySection";
+import { FounderStory } from "@/components/FounderStory";
 import { LookbookGallery } from "@/components/LookbookGallery";
 import { ReviewsSection } from "@/components/ReviewsSection";
+import { FaqSection } from "@/components/FaqSection";
+import { BrandDivider } from "@/components/BrandDivider";
+import { Reveal } from "@/components/Reveal";
 
 export default function HomePage() {
   return (
@@ -209,44 +213,76 @@ export default function HomePage() {
               title: "Skill-Focused Academy",
               text: "Practical training in salon services, haircuts & fashion design.",
             },
-          ].map((item) => {
+          ].map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="flex items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blush text-magenta">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h2 className="text-sm font-semibold text-ink">
-                    {item.title}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">
-                    {item.text}
-                  </p>
+              <Reveal key={item.title} delayMs={idx * 75}>
+                <div className="flex items-start gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blush text-magenta">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-semibold text-ink">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">
+                      {item.text}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>
       </section>
 
+      <BrandDivider theme="light" />
+
       {/* Interactive Salon Menu */}
-      <ServiceShowcase defaultCategory="hair" />
+      <Reveal>
+        <ServiceShowcase defaultCategory="hair" />
+      </Reveal>
 
       {/* Student Packages */}
-      <StudentPackagesSection />
+      <Reveal delayMs={60}>
+        <StudentPackagesSection />
+      </Reveal>
 
       {/* Interactive Bridal Spotlight */}
-      <BridalSpotlight />
+      <Reveal>
+        <BridalSpotlight />
+      </Reveal>
 
       {/* Academy Hub */}
-      <AcademySection showExploreLink />
+      <Reveal>
+        <AcademySection showExploreLink />
+      </Reveal>
+
+      <BrandDivider theme="light" />
+
+      {/* Founder & Studio Story */}
+      <Reveal>
+        <FounderStory />
+      </Reveal>
+
+      <BrandDivider theme="light" />
 
       {/* Lookbook & Instagram */}
-      <LookbookGallery />
+      <Reveal>
+        <LookbookGallery />
+      </Reveal>
 
       {/* Reviews */}
-      <ReviewsSection />
+      <Reveal>
+        <ReviewsSection />
+      </Reveal>
+
+      <BrandDivider theme="light" />
+
+      {/* Frequently Asked Questions */}
+      <Reveal>
+        <FaqSection categoryFilter="All" />
+      </Reveal>
     </>
   );
 }

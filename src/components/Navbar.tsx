@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { CalendarHeart, Menu, Phone, X } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { useBooking } from "./BookingContext";
@@ -38,18 +38,40 @@ function getIstOpenStatus(): { open: boolean; label: string } {
   }
 }
 
+function isLinkActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return !href.includes("#") && pathname.startsWith(href);
+}
+
+const emptySubscribe = () => () => {};
+
+function getIstStatusKey(): string {
+  const s = getIstOpenStatus();
+  return `${s.open ? "1" : "0"}|${s.label}`;
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [status, setStatus] = useState<{ open: boolean; label: string }>({
-    open: true,
-    label: "Daily · 10 AM – 8 PM",
-  });
+  const statusKey = useSyncExternalStore(
+    emptySubscribe,
+    getIstStatusKey,
+    () => "1|Daily · 10 AM – 8 PM"
+  );
+  const [openFlag, statusLabel] = statusKey.split("|");
+  const status = { open: openFlag === "1", label: statusLabel };
 
   useEffect(() => {
-    setStatus(getIstOpenStatus());
-  }, []);
+    if (!mobileOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-gold/25 bg-obsidian/95 text-white backdrop-blur-md">
@@ -111,21 +133,25 @@ export function Navbar() {
           className="hidden items-center gap-4 lg:flex xl:gap-7"
         >
           {NAV_LINKS.map((link) => {
-            const isActive =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href) && !link.href.includes("#");
+            const isActive = isLinkActive(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`whitespace-nowrap text-[13px] font-medium transition-colors xl:text-sm ${
+                aria-current={isActive ? "page" : undefined}
+                className={`relative whitespace-nowrap py-1 text-[13px] font-medium transition-colors xl:text-sm ${
                   isActive
                     ? "text-gold-light"
                     : "text-white/85 hover:text-gold-light"
                 }`}
               >
                 {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0.5 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold shadow-[0_0_8px_rgba(212,175,55,0.55)]"
+                  />
+                )}
               </Link>
             );
           })}
@@ -145,7 +171,9 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white hover:border-gold/60 lg:hidden cursor-pointer"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-gold/60 lg:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -157,45 +185,69 @@ export function Navbar() {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-white/10 bg-obsidian px-4 pb-6 pt-3 lg:hidden">
-          <nav className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-base font-medium text-white/90 hover:bg-white/10 hover:text-gold-light"
+      <div
+        id="mobile-nav-drawer"
+        aria-hidden={!mobileOpen}
+        className={`grid transition-all duration-300 ease-out lg:hidden ${
+          mobileOpen
+            ? "visible grid-rows-[1fr] border-t border-white/10 bg-obsidian opacity-100"
+            : "invisible pointer-events-none grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-4 pb-6 pt-3">
+            <nav aria-label="Mobile" className="flex flex-col gap-1">
+              {NAV_LINKS.map((link) => {
+                const isActive = isLinkActive(pathname, link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-base font-medium transition-colors ${
+                      isActive
+                        ? "bg-white/10 text-gold-light"
+                        : "text-white/90 hover:bg-white/10 hover:text-gold-light"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-gold"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openBooking({ mode: "salon" });
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-white transition hover:bg-rose-glow cursor-pointer"
               >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                openBooking({ mode: "salon" });
-              }}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-white cursor-pointer"
-            >
-              <CalendarHeart className="h-4 w-4" />
-              Book Salon / Bridal Slot
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                openBooking({ mode: "academy" });
-              }}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-gold-light cursor-pointer"
-            >
-              Inquire About Academy
-            </button>
+                <CalendarHeart className="h-4 w-4" />
+                Book Salon / Bridal Slot
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openBooking({ mode: "academy" });
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-gold-light transition hover:bg-white/5 cursor-pointer"
+              >
+                Inquire About Academy
+              </button>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

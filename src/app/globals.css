@@ -29,6 +29,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
 .gold-gradient-text {
   background: linear-gradient(135deg, #f7df94 0%, #d4af37 48%, #fbeaa8 100%);
   -webkit-background-clip: text;
@@ -38,6 +43,25 @@ body {
 
 .gold-medallion {
   background: radial-gradient(circle at 30% 25%, #fff2be 0%, #f0cf7b 35%, #d4af37 72%, #a37817 100%);
+}
+
+.luxury-card-shadow {
+  box-shadow: 0 20px 44px -20px rgba(18, 9, 14, 0.14), 0 6px 18px -6px rgba(212, 175, 55, 0.14);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes fadeUp {
@@ -71,8 +95,17 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-luxury-marquee {
+  .animate-luxury-marquee,
+  .animate-fade-up {
     animation: none;
+  }
+
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
   }
 }
 
