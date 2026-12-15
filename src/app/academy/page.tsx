@@ -3,24 +3,62 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Award,
+  BookOpen,
   CheckCircle2,
   ChevronRight,
   Compass,
   GraduationCap,
   Scissors,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { ACADEMY_COURSES, ACADEMY_PILLARS } from "@/data/academy";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { InquiryButton } from "@/components/InquiryButton";
 import { FaqSection } from "@/components/FaqSection";
 import { BrandDivider } from "@/components/BrandDivider";
 import { Reveal } from "@/components/Reveal";
 
+const ACADEMY_TITLE = "Beauty & Fashion Designing Academy in Kadapa";
+const ACADEMY_DESCRIPTION = `Ladies-only training academy at ${BUSINESS.name} in Viswanathapuram, Kadapa. Courses in beauty salon services, advanced haircuts, and fashion designing.`;
+
 export const metadata: Metadata = {
-  title: "Beauty & Fashion Designing Academy in Kadapa",
-  description: `Ladies-only training academy at ${BUSINESS.name} in Viswanathapuram, Kadapa. Courses in beauty salon services, advanced haircuts, and fashion designing.`,
+  title: ACADEMY_TITLE,
+  description: ACADEMY_DESCRIPTION,
+  alternates: {
+    canonical: "/academy",
+  },
+  openGraph: {
+    url: "/academy",
+    title: `${ACADEMY_TITLE} | ${BUSINESS.name}`,
+    description: ACADEMY_DESCRIPTION,
+    images: ["/images/hair-studio.jpg"],
+  },
 };
+
+const ACADEMY_AT_A_GLANCE = [
+  {
+    icon: BookOpen,
+    label: "Curriculum",
+    value: "3 Career Tracks",
+  },
+  {
+    icon: ShieldCheck,
+    label: "Training Format",
+    value: "100% Ladies-Only Practical Training",
+  },
+  {
+    icon: Users,
+    label: "Admissions",
+    value: "Beginner-Friendly Batches",
+  },
+  {
+    icon: Award,
+    label: "Completion",
+    value: "Certificate Included",
+  },
+];
 
 const ADMISSION_STEPS = [
   {
@@ -49,6 +87,12 @@ const ADMISSION_STEPS = [
 export default function AcademyPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Academy", path: "/academy" },
+        ]}
+      />
       <section className="bg-obsidian py-14 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav
@@ -87,7 +131,33 @@ export default function AcademyPage() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {/* AEO Academy At-a-Glance */}
+          <dl
+            aria-label="Academy at a glance"
+            className="mt-10 grid gap-4 border-t border-white/10 pt-7 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {ACADEMY_AT_A_GLANCE.map((fact) => {
+              const Icon = fact.icon;
+              return (
+                <div
+                  key={fact.label}
+                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"
+                >
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-light">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-1 text-xs font-medium leading-relaxed text-white/85">
+                      {fact.value}
+                    </dd>
+                  </div>
+                </div>
+              );
+            })}
+          </dl>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {ACADEMY_PILLARS.map((pillar) => (
               <div
                 key={pillar.title}

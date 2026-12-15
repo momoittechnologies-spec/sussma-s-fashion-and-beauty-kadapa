@@ -22,6 +22,7 @@ import { FounderStory } from "@/components/FounderStory";
 import { LookbookGallery } from "@/components/LookbookGallery";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { FaqSection } from "@/components/FaqSection";
+import { ServiceAreaStrip } from "@/components/ServiceAreaStrip";
 import { BrandDivider } from "@/components/BrandDivider";
 import { Reveal } from "@/components/Reveal";
 
@@ -83,7 +84,9 @@ export default function HomePage() {
                 <Star className="mt-0.5 h-4 w-4 shrink-0 fill-gold text-gold" />
                 <div className="text-xs">
                   <p className="font-semibold text-white">4.9 / 5 Rating</p>
-                  <p className="text-white/65">30 Verified Google Reviews</p>
+                  <p className="text-white/65">
+                    {BUSINESS.rating.count} Verified Google Reviews
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
@@ -283,6 +286,9 @@ export default function HomePage() {
       <Reveal>
         <FaqSection categoryFilter="All" />
       </Reveal>
+
+      {/* Local GEO Service Area Strip */}
+      <ServiceAreaStrip />
     </>
   );
 }

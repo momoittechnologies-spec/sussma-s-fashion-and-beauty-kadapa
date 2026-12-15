@@ -15,7 +15,7 @@ export function ReviewsSection() {
               Loved by Kadapa Clients
             </p>
             <h2 className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
-              Rated 4.9 / 5 Across 30 Google Reviews
+              Rated 4.9 / 5 Across 35 Google Reviews
             </h2>
           </div>
 
@@ -93,8 +93,11 @@ export function ReviewsSection() {
                 ReviewSmart AI
               </strong>{" "}
               to collect seamless post-visit feedback and rapidly grow our
-              Google Business Profile (GMB). Visited our studio recently? Share
-              your experience in seconds.
+              Google Business Profile (GMB)—now trusted with{" "}
+              <strong className="font-semibold text-white">
+                35+ Google Reviews
+              </strong>
+              . Visited our studio recently? Share your experience in seconds.
             </p>
           </div>
 

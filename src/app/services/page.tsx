@@ -3,12 +3,14 @@ import Link from "next/link";
 import {
   CalendarHeart,
   ChevronRight,
+  Clock,
   HeartHandshake,
   Leaf,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { StudentPackagesSection } from "@/components/StudentPackagesSection";
 import { InquiryButton } from "@/components/InquiryButton";
@@ -16,10 +18,46 @@ import { FaqSection } from "@/components/FaqSection";
 import { BrandDivider } from "@/components/BrandDivider";
 import { Reveal } from "@/components/Reveal";
 
+const SERVICES_TITLE =
+  "Salon Services — Hair, Facials, Body Spa, Mehndi & Nails";
+const SERVICES_DESCRIPTION = `Explore ladies-only salon services at ${BUSINESS.name} in Viswanathapuram, Kadapa: haircuts, hair coloring, hair spa, facials, body spa, waxing, manicure, pedicure, mehndi & bridal makeovers.`;
+
 export const metadata: Metadata = {
-  title: "Salon Services — Hair, Facials, Body Spa, Mehndi & Nails",
-  description: `Explore ladies-only salon services at ${BUSINESS.name} in Viswanathapuram, Kadapa: haircuts, hair coloring, hair spa, facials, body spa, waxing, manicure, pedicure, mehndi & bridal makeovers.`,
+  title: SERVICES_TITLE,
+  description: SERVICES_DESCRIPTION,
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    url: "/services",
+    title: `${SERVICES_TITLE} | ${BUSINESS.name}`,
+    description: SERVICES_DESCRIPTION,
+    images: ["/images/hair-studio.jpg"],
+  },
 };
+
+const SERVICES_AT_A_GLANCE = [
+  {
+    icon: ShieldCheck,
+    label: "Studio & Location",
+    value: "Ladies-Only Studio · Utukuru & Vishwanathapuram",
+  },
+  {
+    icon: Clock,
+    label: "Opening Hours",
+    value: "Open Mon–Sun · 10 AM – 8 PM",
+  },
+  {
+    icon: Sparkles,
+    label: "Treatment Menu",
+    value: "Hair, Skin, Spa, Nails & Mehndi",
+  },
+  {
+    icon: CalendarHeart,
+    label: "Appointments",
+    value: "Walk-ins & WhatsApp Booking",
+  },
+];
 
 const STUDIO_ASSURANCES = [
   {
@@ -51,6 +89,12 @@ const STUDIO_ASSURANCES = [
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/services" },
+        ]}
+      />
       <section className="bg-obsidian py-14 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav
@@ -95,6 +139,32 @@ export default function ServicesPage() {
               </InquiryButton>
             </div>
           </div>
+
+          {/* AEO At-a-Glance Fact Grid */}
+          <dl
+            aria-label="Salon services at a glance"
+            className="mt-10 grid gap-4 border-t border-white/10 pt-7 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {SERVICES_AT_A_GLANCE.map((fact) => {
+              const Icon = fact.icon;
+              return (
+                <div
+                  key={fact.label}
+                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"
+                >
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-light">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-1 text-xs font-medium leading-relaxed text-white/85">
+                      {fact.value}
+                    </dd>
+                  </div>
+                </div>
+              );
+            })}
+          </dl>
         </div>
       </section>
 

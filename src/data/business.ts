@@ -1,8 +1,25 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://sussma-s-fashion-and-beauty-kadapa.momoit-technologies.workers.dev";
+
 export const BUSINESS = {
+  siteUrl: SITE_URL,
   name: "Sussma's Fashion & Beauty",
   shortName: "Sussma's F&B",
   proprietor: "K. Sussma Reddy",
   alternateSearchName: "Sushma's Fashion & Beauty",
+  gmbCategory: "Beauty parlour in Utukuru, Andhra Pradesh",
+  phoneLocal: "070366 66512",
+  areaServed: [
+    "Vishwanathapuram",
+    "Viswanathapuram",
+    "Bhakarapeta",
+    "Utukuru",
+    "Yerramukka Palli",
+    "Professors Colony",
+    "Kadapa",
+    "Andhra Pradesh",
+  ],
   tagline: "Ladies-Only Beauty Salon, Bridal Studio & Fashion Academy",
   description:
     "A premier ladies-only beauty salon, bridal makeover studio, and certified fashion & beauty academy in Vishwanathapuram, Kadapa. Open daily 10:00 AM – 8:00 PM.",
@@ -32,8 +49,8 @@ export const BUSINESS = {
   },
   rating: {
     score: 4.9,
-    count: 30,
-    label: "4.9 / 5 (30 Google Reviews)",
+    count: 35,
+    label: "4.9 / 5 (35 Google Reviews)",
   },
   links: {
     googleProfile: "https://www.google.com/search?kgmid=%2Fg%2F11zz5cl2b8",

@@ -12,15 +12,55 @@ import {
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { BRIDAL_JOURNEY, SALON_SERVICES } from "@/data/services";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { InquiryButton } from "@/components/InquiryButton";
 import { FaqSection } from "@/components/FaqSection";
 import { BrandDivider } from "@/components/BrandDivider";
 import { Reveal } from "@/components/Reveal";
 
+const BRIDAL_TITLE = "Bridal Makeovers & Pre-Bridal Studio in Kadapa";
+const BRIDAL_DESCRIPTION = `South Indian Muhurtham, Haldi, Engagement & Reception bridal makeovers with saree draping, temple jewellery setting & pre-bridal care at ${BUSINESS.name}, Kadapa.`;
+
 export const metadata: Metadata = {
-  title: "Bridal Makeovers & Pre-Bridal Studio in Kadapa",
-  description: `South Indian Muhurtham, Haldi, Engagement & Reception bridal makeovers with saree draping, temple jewellery setting & pre-bridal care at ${BUSINESS.name}, Kadapa.`,
+  title: BRIDAL_TITLE,
+  description: BRIDAL_DESCRIPTION,
+  alternates: {
+    canonical: "/bridal",
+  },
+  openGraph: {
+    url: "/bridal",
+    title: `${BRIDAL_TITLE} | ${BUSINESS.name}`,
+    description: BRIDAL_DESCRIPTION,
+    images: ["/images/bridal-muhurtham.jpg"],
+  },
 };
+
+const BRIDAL_SNAPSHOT = [
+  {
+    term: "Muhurtham",
+    detail: "Traditional Telugu bridal makeup, hair & temple styling",
+  },
+  {
+    term: "Pellikooturu / Haldi",
+    detail: "Fresh skin-first glow & floral ceremony looks",
+  },
+  {
+    term: "Nischitartham",
+    detail: "Soft-glam engagement finish & tailored saree drape",
+  },
+  {
+    term: "Reception",
+    detail: "Long-wear evening glamour & structured hair styling",
+  },
+  {
+    term: "Saree & Jadai coordination",
+    detail: "Crisp Kanjivaram pleating, jewellery & flower setting",
+  },
+  {
+    term: "Kadapa studio-based",
+    detail: "Private ladies-only bridal suites in Vishwanathapuram",
+  },
+];
 
 const PRE_BRIDAL_ROADMAP = [
   {
@@ -101,6 +141,12 @@ export default function BridalPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Bridal Studio", path: "/bridal" },
+        ]}
+      />
       <section className="bg-obsidian py-14 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav
@@ -152,6 +198,28 @@ export default function BridalPage() {
                 />
               </div>
             </div>
+          </div>
+
+          {/* AEO Bridal Studio Snapshot */}
+          <div className="mt-10 border-t border-white/10 pt-7">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
+              Bridal Studio Snapshot
+            </p>
+            <dl className="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              {BRIDAL_SNAPSHOT.map((item) => (
+                <div
+                  key={item.term}
+                  className="rounded-2xl border border-white/10 bg-white/5 p-4"
+                >
+                  <dt className="text-xs font-semibold text-gold-light">
+                    {item.term}
+                  </dt>
+                  <dd className="mt-1 text-xs leading-relaxed text-white/80">
+                    {item.detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>

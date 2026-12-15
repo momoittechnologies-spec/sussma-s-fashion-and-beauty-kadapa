@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { BUSINESS } from "@/data/business";
+import { BUSINESS, SITE_URL } from "@/data/business";
 import { JsonLd } from "@/components/JsonLd";
 import { BookingProvider } from "@/components/BookingContext";
 import { Navbar } from "@/components/Navbar";
@@ -23,7 +23,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sussmasfashionbeauty.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${BUSINESS.name} | Ladies Beauty Salon & Academy in Kadapa`,
     template: `%s | ${BUSINESS.name}`,
@@ -34,14 +34,20 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Sussma's Fashion & Beauty",
+    "Sushma's Fashion & Beauty",
     "Sushma's Beauty Saloon Kadapa",
-    "Ladies beauty parlour Viswanathapuram Kadapa",
+    "Beauty parlour in Utukuru Kadapa",
+    "Ladies beauty parlour Vishwanathapuram",
+    "Bhakarapeta beauty salon",
     "Bridal makeup artist in Kadapa",
+    "Telugu bridal makeup Kadapa",
     "Beauty academy Kadapa",
     "Fashion designing course Kadapa",
-    "Bhakarapeta Utukuru salon",
+    "Student salon packages Kadapa",
   ],
   openGraph: {
+    url: SITE_URL,
+    siteName: BUSINESS.name,
     title: `${BUSINESS.name} — Ladies-Only Salon & Academy, Kadapa`,
     description: BUSINESS.description,
     type: "website",
@@ -53,6 +59,16 @@ export const metadata: Metadata = {
     title: `${BUSINESS.name} — Ladies-Only Salon & Academy, Kadapa`,
     description: BUSINESS.description,
     images: ["/images/hero-beauty.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
