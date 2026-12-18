@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Noto_Serif_Telugu,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { BUSINESS, SITE_URL } from "@/data/business";
 import { JsonLd } from "@/components/JsonLd";
@@ -20,6 +24,12 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
+});
+
+const notoTelugu = Noto_Serif_Telugu({
+  subsets: ["telugu"],
+  weight: ["600", "700"],
+  variable: "--font-telugu",
 });
 
 export const metadata: Metadata = {
@@ -80,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${notoTelugu.variable}`}
     >
       <body className="min-h-screen bg-ivory text-ink antialiased">
         <a

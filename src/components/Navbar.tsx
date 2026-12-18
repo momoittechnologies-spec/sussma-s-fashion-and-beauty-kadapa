@@ -117,26 +117,18 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-3.5"
+          className="group flex shrink-0 items-center"
           onClick={() => setMobileOpen(false)}
+          aria-label="Sussma's Fashion & Beauty Home"
         >
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-black shadow-md transition-transform group-hover:scale-105 sm:h-13 sm:w-13">
-            <Image
-              src="/images/logo.jpg"
-              alt="Sussma's Fashion & Beauty Logo"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-          <div className="whitespace-nowrap">
-            <span className="block font-display text-2xl font-semibold leading-none tracking-wide text-white sm:text-3xl">
-              Sussma&apos;s
-            </span>
-            <span className="mt-1 block text-[11px] uppercase tracking-[0.22em] text-gold-light sm:text-xs">
-              Fashion &amp; Beauty
-            </span>
-          </div>
+          <Image
+            src="/images/navbar-logo.png"
+            alt="Sussma's Fashion & Beauty"
+            width={1024}
+            height={341}
+            priority
+            className="h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-14"
+          />
         </Link>
 
         <nav

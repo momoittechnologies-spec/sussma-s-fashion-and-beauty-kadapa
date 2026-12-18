@@ -3,6 +3,7 @@
 @theme inline {
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-telugu: var(--font-telugu), "Noto Serif Telugu", serif;
 
   --color-ivory: #fff9fb;
   --color-blush: #fdf2f6;

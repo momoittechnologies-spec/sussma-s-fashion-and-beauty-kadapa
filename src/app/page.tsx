@@ -104,9 +104,14 @@ export default function HomePage() {
               <span>Ladies Beauty Parlour &amp; Academy in Kadapa</span>
             </div>
 
-            <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-              Feel Beautiful{" "}
-              <span className="gold-gradient-text">Every Day in Kadapa</span>
+            <h1
+              lang="te"
+              className="font-telugu text-3xl font-bold leading-[1.35] tracking-normal text-white sm:text-5xl sm:leading-[1.28] lg:text-[3.35rem]"
+            >
+              కడపలో ప్రతిరోజూ{" "}
+              <span className="text-gold-light drop-shadow-[0_2px_14px_rgba(243,213,122,0.22)]">
+                అందంగా మెరిసిపోండి
+              </span>
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
