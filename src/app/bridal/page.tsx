@@ -18,8 +18,8 @@ import { FaqSection } from "@/components/FaqSection";
 import { BrandDivider } from "@/components/BrandDivider";
 import { Reveal } from "@/components/Reveal";
 
-const BRIDAL_TITLE = "Bridal Makeovers & Pre-Bridal Studio in Kadapa";
-const BRIDAL_DESCRIPTION = `South Indian Muhurtham, Haldi, Engagement & Reception bridal makeovers with saree draping, temple jewellery setting & pre-bridal care at ${BUSINESS.name}, Kadapa.`;
+const BRIDAL_TITLE = "Bridal Makeup & Pre-Wedding Care in Kadapa";
+const BRIDAL_DESCRIPTION = `Wedding Day, Haldi, Engagement & Reception bridal makeup with saree draping, temple jewellery setting & 30-day pre-wedding prep at ${BUSINESS.name}, Kadapa.`;
 
 export const metadata: Metadata = {
   title: BRIDAL_TITLE,
@@ -37,102 +37,102 @@ export const metadata: Metadata = {
 
 const BRIDAL_SNAPSHOT = [
   {
-    term: "Muhurtham",
-    detail: "Traditional Telugu bridal makeup, hair & temple styling",
+    term: "Wedding Day",
+    detail: "Sweat-proof makeup, Kanjivaram saree & flower hair",
   },
   {
-    term: "Pellikooturu / Haldi",
-    detail: "Fresh skin-first glow & floral ceremony looks",
+    term: "Haldi & Pellikooturu",
+    detail: "Light morning glow & fresh floral hair styling",
   },
   {
-    term: "Nischitartham",
-    detail: "Soft-glam engagement finish & tailored saree drape",
+    term: "Engagement",
+    detail: "Soft party glam & neat saree or lehenga drape",
   },
   {
     term: "Reception",
-    detail: "Long-wear evening glamour & structured hair styling",
+    detail: "Evening camera-ready glow & styled hair",
   },
   {
-    term: "Saree & Jadai coordination",
-    detail: "Crisp Kanjivaram pleating, jewellery & flower setting",
+    term: "Saree & Flowers",
+    detail: "Crisp pleats, jewellery pinning & fresh jadai",
   },
   {
-    term: "Kadapa studio-based",
-    detail: "Private ladies-only bridal suites in Vishwanathapuram",
+    term: "In-Studio Only",
+    detail: "Private ladies-only bridal rooms in Vishwanathapuram",
   },
 ];
 
-const PRE_BRIDAL_ROADMAP = [
+const PRE_WEDDING_PREP = [
   {
-    window: "Days 30 – 22 · Week 1",
-    title: "Skin & Hair Foundation",
-    subtitle: "Assessment & Deep Repair",
+    window: "3–4 Weeks Before",
+    title: "Hair & Skin Check",
+    subtitle: "Gentle Start",
     tasks: [
-      "Personal skin-type & bridal undertone consultation",
-      "Deep-nourishing hair spa to restore shine & softness",
-      "Gentle split-end dusting trim for clean braid & bun volume",
-      "Targeted clean-up or starter de-tan ritual",
+      "Friendly skin & makeup look chat",
+      "Deep-repair hair spa for soft shine",
+      "Light split-end trim for neat braids",
+      "Gentle de-tan or clean-up facial",
     ],
   },
   {
-    window: "Days 14 – 10 · Week 2–3",
-    title: "Radiance & Body Polish",
-    subtitle: "Calm, Even-Toned Glow",
+    window: "2 Weeks Before",
+    title: "Glow & Body Spa",
+    subtitle: "Fresh Radiance",
     tasks: [
-      "Signature glow facial matched to your Muhurtham timing",
-      "Full-body aromatic exfoliation & relaxation spa",
-      "Eyebrow shaping consultation so brows grow evenly",
-      "Blouse fitting & saree draping review check",
+      "Brightening facial suited to your skin",
+      "Relaxing body scrub & spa polish",
+      "Eyebrow shaping so brows settle neatly",
+      "Blouse fit & saree drape check",
     ],
   },
   {
-    window: "Days 5 – 3 · Final Week",
-    title: "Grooming, Nails & Hydration",
-    subtitle: "Smooth & Camera-Ready",
+    window: "3–5 Days Before",
+    title: "Waxing & Nails",
+    subtitle: "Smooth Finish",
     tasks: [
-      "Hygienic Rica or classic waxing for irritation-free skin",
-      "Spa manicure & restorative pedicure for ring & bridal shots",
-      "Hydrating glow mask & soothing hair conditioning",
-      "Final brow & upper-lip tidy-up ahead of Haldi",
+      "Gentle waxing for smooth skin",
+      "Manicure & pedicure for hands and feet",
+      "Hydrating glow mask & soft hair care",
+      "Quick eyebrow & upper-lip tidy-up",
     ],
   },
   {
-    window: "Days 2 – 1 · Eve of Wedding",
-    title: "Bridal Mehndi & Studio Check",
-    subtitle: "Peaceful Countdown",
+    window: "1–2 Days Before",
+    title: "Bridal Mehndi",
+    subtitle: "Calm Countdown",
     tasks: [
-      "100% natural bridal mehndi for rich, dark Muhurtham stain",
-      "Confirm early-morning studio call time & ceremony order",
-      "Verify pre-pleated saree, temple jewellery & flower timings",
-      "Restful evening routine for fresh morning skin",
+      "100% natural mehndi for a dark stain",
+      "Confirm wedding morning studio timing",
+      "Check saree, jewellery & flower timings",
+      "Rest well for fresh wedding morning skin",
     ],
   },
 ];
 
-const TRIAL_CHECKLIST = [
+const WHAT_TO_BRING = [
   {
     icon: Sparkles,
-    title: "Your Muhurtham / Reception Saree",
+    title: "Your Silk Saree",
     detail:
-      "Bring your silk saree, matching petticoat, and safety pins so we can coordinate crisp Kanjivaram pleating and drape proportions.",
+      "Bring your wedding or reception saree, petticoat, and safety pins so we can set crisp pleats.",
   },
   {
     icon: Shirt,
-    title: "Fitted Bridal Blouse & Veil / Dupatta",
+    title: "Blouse & Dupatta",
     detail:
-      "Carry your stitched blouse (with hooks and lining checked) along with any dupatta or lehenga veil for accurate neckline & shoulder pinning.",
+      "Pack your stitched blouse (check hooks first) and any veil or dupatta for clean shoulder pinning.",
   },
   {
     icon: Gem,
-    title: "Temple Jewellery & Hair Ornaments",
+    title: "Jewellery & Pins",
     detail:
-      "Include your necklace layers, jhumkas, papidi billa, vaddanam, and jadai ornaments so placement and hair parting align seamlessly.",
+      "Bring necklaces, jhumkas, papidi billa, vaddanam, and hair ornaments so everything sits in place.",
   },
   {
     icon: Camera,
-    title: "Hair Extensions & Reference Photos",
+    title: "Saved Look Photos",
     detail:
-      "Bring any jadai or volume extensions you plan to wear, plus 2–3 saved makeup or hairstyle photos showing the finish you love.",
+      "Carry any hair extensions you want to use, plus 2–3 saved makeup or hairstyle photos you like.",
   },
 ];
 
@@ -147,48 +147,47 @@ export default function BridalPage() {
           { name: "Bridal Studio", path: "/bridal" },
         ]}
       />
-      <section className="bg-obsidian py-14 text-white sm:py-20">
+      <section className="bg-obsidian py-12 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-2 text-xs font-medium text-white/65"
+            className="mb-5 flex items-center gap-2 text-xs font-medium text-white/65"
           >
             <Link href="/" className="transition hover:text-gold-light">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-gold/70" />
-            <span className="text-gold-light">Bridal Studio</span>
+            <span className="text-gold-light">Bridal</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-4 py-1.5 text-xs font-semibold text-gold-light">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-4 sm:space-y-5 lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-gold-light">
                 <Sparkles className="h-4 w-4" />
-                Bridal Studio · Viswanathapuram, Kadapa
+                Bridal Studio · Vishwanathapuram, Kadapa
               </span>
               <h1 className="font-display text-4xl font-semibold leading-tight sm:text-6xl">
-                Effortless, Camera-Ready Bridal Artistry for Every Ceremony
+                Wedding &amp; Bridal Makeup That Feels Calm &amp; Effortless
               </h1>
-              <p className="text-base leading-relaxed text-white/80 sm:text-lg">
-                Known across Kadapa for friendly staff, smooth coordination, and
-                flawless bridal transformations, we ensure you step into your{" "}
-                <em>Muhurtham</em>, <em>Haldi</em>, and <em>Reception</em>{" "}
-                feeling calm, radiant, and completely yourself.
+              <p className="text-sm leading-relaxed text-white/80 sm:text-lg">
+                Trusted across Kadapa for friendly staff, smooth timing, and
+                natural-looking bridal glam. We help you feel relaxed and look
+                radiant for your Wedding Day, Haldi, Engagement, and Reception.
               </p>
-              <div className="pt-2">
+              <div className="pt-1">
                 <InquiryButton
                   mode="bridal"
-                  item="Signature Telugu Muhurtham Bridal"
+                  item="Wedding Day Bridal Makeup"
                   className="inline-flex items-center gap-2 rounded-full bg-magenta px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-rose-glow"
                 >
                   <Sparkles className="h-4 w-4" />
-                  Request Bridal Consultation
+                  Book Bridal Consultation
                 </InquiryButton>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-gold/40 shadow-2xl">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-gold/40 shadow-2xl sm:aspect-[3/4]">
                 <Image
                   src="/images/bridal-muhurtham.jpg"
                   alt="South Indian Bridal Look at Sussma's Fashion & Beauty"
@@ -200,21 +199,21 @@ export default function BridalPage() {
             </div>
           </div>
 
-          {/* AEO Bridal Studio Snapshot */}
-          <div className="mt-10 border-t border-white/10 pt-7">
+          {/* 2-Column Mobile Bento Bridal Snapshot */}
+          <div className="mt-8 border-t border-white/10 pt-6 sm:mt-10 sm:pt-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
-              Bridal Studio Snapshot
+              What We Offer for Brides
             </p>
-            <dl className="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="mt-4 grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-3">
               {BRIDAL_SNAPSHOT.map((item) => (
                 <div
                   key={item.term}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-4"
+                  className="min-w-0 rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:p-4"
                 >
                   <dt className="text-xs font-semibold text-gold-light">
                     {item.term}
                   </dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-white/80">
+                  <dd className="mt-1 text-[11px] leading-relaxed text-white/80 sm:text-xs">
                     {item.detail}
                   </dd>
                 </div>
@@ -224,40 +223,44 @@ export default function BridalPage() {
         </div>
       </section>
 
-      {/* Bridal Services Grid */}
-      <section className="py-16 sm:py-24">
+      {/* Bridal Services Bento Cards */}
+      <section className="py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
-              Bridal &amp; Pre-Bridal Offerings
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
+              Bridal Services
             </p>
-            <h2 className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
-              Tailored for Your Wedding Events
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-5xl">
+              Made for Every Wedding Event
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3">
             {bridalServices.map((service, idx) => (
-              <Reveal key={service.id} delayMs={idx * 80}>
-                <article className="flex h-full flex-col justify-between rounded-3xl border border-blush-deep bg-white p-7 shadow-sm">
+              <Reveal
+                key={service.id}
+                delayMs={idx * 80}
+                className={idx === 0 ? "col-span-2 lg:col-span-1" : "col-span-1"}
+              >
+                <article className="flex h-full min-w-0 flex-col justify-between rounded-3xl border border-blush-deep bg-white p-4 shadow-sm sm:p-7">
                   <div>
-                    <h3 className="font-display text-3xl font-semibold text-ink">
+                    <h3 className="font-display text-xl font-semibold leading-snug text-ink sm:text-3xl">
                       {service.name}
                     </h3>
-                    <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-magenta">
-                      Session: {service.duration}
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-magenta sm:mt-1.5 sm:text-xs">
+                      Time: {service.duration}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                    <p className="mt-2.5 text-xs leading-relaxed text-muted sm:mt-3 sm:text-sm">
                       {service.summary}
                     </p>
-                    <ul className="mt-5 space-y-2 border-t border-blush pt-4">
+                    <ul className="mt-4 space-y-1.5 border-t border-blush pt-3 sm:mt-5 sm:space-y-2 sm:pt-4">
                       {service.highlights.map((h) => (
                         <li
                           key={h}
-                          className="flex items-center gap-2 text-xs font-medium text-ink/85"
+                          className="flex items-start gap-1.5 text-[11px] font-medium text-ink/85 sm:items-center sm:gap-2 sm:text-xs"
                         >
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
-                          {h}
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold sm:mt-0 sm:h-4 sm:w-4" />
+                          <span>{h}</span>
                         </li>
                       ))}
                     </ul>
@@ -266,9 +269,9 @@ export default function BridalPage() {
                   <InquiryButton
                     mode="bridal"
                     item={service.name}
-                    className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-obsidian px-5 py-3 text-sm font-semibold text-gold-light transition hover:bg-magenta hover:text-white"
+                    className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-obsidian px-4 py-2.5 text-xs font-semibold text-gold-light transition hover:bg-magenta hover:text-white sm:mt-6 sm:px-5 sm:py-3 sm:text-sm"
                   >
-                    Enquire on WhatsApp
+                    Ask on WhatsApp
                   </InquiryButton>
                 </article>
               </Reveal>
@@ -279,46 +282,46 @@ export default function BridalPage() {
 
       <BrandDivider theme="light" />
 
-      {/* 30-Day Pre-Bridal Glow Roadmap */}
-      <section className="bg-ivory py-16 sm:py-24">
+      {/* 2x2 Mobile Bento: 30-Day Pre-Wedding Prep */}
+      <section className="bg-ivory py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
-                Structured Countdown
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
+                Easy Wedding Countdown
               </p>
-              <h2 className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
-                30-Day Pre-Bridal Glow Roadmap
+              <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-5xl">
+                30-Day Pre-Wedding Prep
               </h2>
             </div>
             <InquiryButton
               mode="bridal"
-              item="30-Day Pre-Bridal Glow Plan"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-magenta/35 bg-white px-5 py-2.5 text-sm font-semibold text-magenta shadow-sm transition hover:bg-magenta hover:text-white"
+              item="30-Day Pre-Wedding Prep Plan"
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-magenta/35 bg-white px-5 py-2.5 text-xs font-semibold text-magenta shadow-sm transition hover:bg-magenta hover:text-white sm:text-sm"
             >
               <CalendarHeart className="h-4 w-4" />
-              Plan Your Pre-Bridal Dates
+              Plan Your Bridal Dates
             </InquiryButton>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {PRE_BRIDAL_ROADMAP.map((phase, idx) => (
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
+            {PRE_WEDDING_PREP.map((phase, idx) => (
               <Reveal key={phase.window} delayMs={idx * 75}>
-                <article className="flex h-full flex-col rounded-3xl border border-gold/25 bg-white p-6 shadow-sm">
-                  <span className="inline-flex w-fit items-center rounded-full bg-blush px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-magenta">
+                <article className="flex h-full min-w-0 flex-col rounded-3xl border border-gold/25 bg-white p-4 shadow-sm sm:p-6">
+                  <span className="inline-flex w-fit items-center rounded-full bg-blush px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-magenta sm:px-3 sm:text-[11px]">
                     {phase.window}
                   </span>
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink">
+                  <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink sm:mt-4 sm:text-2xl">
                     {phase.title}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-gold">
+                  <p className="mt-0.5 text-[11px] font-medium text-gold sm:mt-1 sm:text-xs">
                     {phase.subtitle}
                   </p>
-                  <ul className="mt-4 space-y-2.5 border-t border-blush pt-4">
+                  <ul className="mt-3 space-y-1.5 border-t border-blush pt-3 sm:mt-4 sm:space-y-2.5 sm:pt-4">
                     {phase.tasks.map((task) => (
                       <li
                         key={task}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-ink/85"
+                        className="flex items-start gap-1.5 text-[11px] leading-relaxed text-ink/85 sm:gap-2 sm:text-xs"
                       >
                         <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-magenta" />
                         <span>{task}</span>
@@ -332,46 +335,44 @@ export default function BridalPage() {
         </div>
       </section>
 
-      {/* What to Bring to Your Bridal Trial / Session */}
-      <section className="border-t border-blush-deep bg-white py-16 sm:py-24">
+      {/* 2x2 Mobile Bento: Bridal Checklist (What to Bring) */}
+      <section className="border-t border-blush-deep bg-white py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             <div className="space-y-4 lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
-                Studio Preparation Checklist
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
+                Bridal Checklist
               </p>
-              <h2 className="font-display text-4xl font-semibold text-ink sm:text-5xl">
-                What to Bring to Your Bridal Trial / Session
+              <h2 className="font-display text-3xl font-semibold text-ink sm:text-5xl">
+                What to Bring
               </h2>
               <p className="text-sm leading-relaxed text-muted">
-                Bringing your wedding attire and jewellery together helps our
-                team coordinate saree pleats, blouse pinning, temple jewellery
-                balance, and hair ornament placement with zero last-minute
-                hurry.
+                Bringing your saree, blouse, and jewellery together helps our
+                team pin pleats, set temple jewellery, and place flowers cleanly
+                with zero last-minute hurry.
               </p>
               <div className="rounded-2xl border border-gold/35 bg-blush/60 p-4 text-xs leading-relaxed text-ink/85">
                 <strong className="font-semibold text-magenta">
-                  Helpful Studio Tip:
+                  Quick Tip:
                 </strong>{" "}
-                Arrive in a button-down or wide-neck top with clean, freshly
-                moisturized skin so your hair and makeup stay completely
-                undisturbed when changing into your bridal saree.
+                Wear a front-button or wide-neck top when you come in so your
+                hair and makeup stay neat when changing into your bridal saree.
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-              {TRIAL_CHECKLIST.map((item, idx) => {
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-7">
+              {WHAT_TO_BRING.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.title} delayMs={idx * 75}>
-                    <div className="flex h-full flex-col rounded-3xl border border-blush-deep bg-ivory p-6 shadow-sm">
+                    <div className="flex h-full min-w-0 flex-col rounded-3xl border border-blush-deep bg-ivory p-4 shadow-sm sm:p-6">
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blush text-magenta">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <h3 className="mt-4 font-display text-2xl font-semibold text-ink">
+                      <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink sm:mt-4 sm:text-2xl">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-muted">
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-muted sm:mt-2 sm:text-xs">
                         {item.detail}
                       </p>
                     </div>
@@ -383,23 +384,27 @@ export default function BridalPage() {
         </div>
       </section>
 
-      {/* 3-Step Journey */}
-      <section className="border-t border-blush-deep bg-blush py-16 sm:py-20">
+      {/* 3 Easy Steps Bento */}
+      <section className="border-t border-blush-deep bg-blush py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-            How We Coordinate Your Big Day
+            How Your Wedding Day Goes
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 md:grid-cols-3">
             {BRIDAL_JOURNEY.map((step, idx) => (
-              <Reveal key={step.phase} delayMs={idx * 75}>
-                <div className="h-full rounded-3xl border border-gold/25 bg-white p-6">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-magenta">
+              <Reveal
+                key={step.phase}
+                delayMs={idx * 75}
+                className={idx === 2 ? "col-span-2 md:col-span-1" : "col-span-1"}
+              >
+                <div className="h-full min-w-0 rounded-3xl border border-gold/25 bg-white p-4 sm:p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-magenta sm:text-xs">
                     {step.phase}
                   </p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-ink">
+                  <h3 className="mt-1.5 font-display text-lg font-semibold text-ink sm:mt-2 sm:text-2xl">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-2 sm:text-sm">
                     {step.detail}
                   </p>
                 </div>

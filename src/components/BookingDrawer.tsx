@@ -62,7 +62,7 @@ export function BookingDrawer() {
       ? SALON_SERVICES.filter((s) => s.category === "bridal").map((s) => s.name)
       : [
           ...STUDENT_PACKAGES.map(
-            (p) => `Student Package ${p.price} — ${p.title}`
+            (p) => `Student Deal ${p.price} — ${p.title}`
           ),
           ...SALON_SERVICES.filter((s) => s.category !== "bridal").map(
             (s) => s.name
@@ -87,20 +87,20 @@ export function BookingDrawer() {
     const phoneLine = phone.trim() ? `\nPhone: ${phone.trim()}` : "";
     const dateLine = date ? `\nPreferred Date: ${date}` : "";
     const slotLine =
-      activeTab === "academy" ? "" : `\nPreferred Slot: ${timeSlot}`;
+      activeTab === "academy" ? "" : `\nPreferred Time: ${timeSlot}`;
     const noteLine = notes.trim() ? `\nNotes: ${notes.trim()}` : "";
     const listText =
       effectiveSelection.length > 1
         ? `\n${effectiveSelection.map((i) => `• ${i}`).join("\n")}`
-        : effectiveSelection[0] ?? "General Consultation";
+        : effectiveSelection[0] ?? "General Inquiry";
 
     if (activeTab === "academy") {
-      return `Hello Sussma's Fashion & Beauty! I would like to inquire about your Academy course:\n\nCourse: ${listText}\n${clientLine}${phoneLine}${noteLine}\n\nPlease share batch timings and admission details.`;
+      return `Hi Sussma's Fashion & Beauty! I would like to join an Academy course:\n\nCourse: ${listText}\n${clientLine}${phoneLine}${noteLine}\n\nPlease share batch timings and fee details.`;
     }
     if (activeTab === "bridal") {
-      return `Hello Sussma's Fashion & Beauty! I would like to request a Bridal Consultation:\n\nSelection: ${listText}\n${clientLine}${phoneLine}${dateLine}${slotLine}${noteLine}\n\nPlease share availability and consultation details.`;
+      return `Hi Sussma's Fashion & Beauty! I would like to book Bridal Makeup:\n\nSelection: ${listText}\n${clientLine}${phoneLine}${dateLine}${slotLine}${noteLine}\n\nPlease share availability and details.`;
     }
-    return `Hello Sussma's Fashion & Beauty! I would like to book a Salon Appointment:\n\nSelected Services: ${listText}\n${clientLine}${phoneLine}${dateLine}${slotLine}${noteLine}`;
+    return `Hi Sussma's Fashion & Beauty! I would like to book a Salon Visit:\n\nSelected Services: ${listText}\n${clientLine}${phoneLine}${dateLine}${slotLine}${noteLine}`;
   };
 
   const whatsappHref = buildWhatsAppUrl(buildMessage());
@@ -110,7 +110,7 @@ export function BookingDrawer() {
       className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="Book Appointment or Course Inquiry"
+      aria-label="Book Your Visit or Ask About Academy"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeBooking();
       }}
@@ -120,17 +120,17 @@ export function BookingDrawer() {
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gold/25 bg-obsidian px-6 py-5 text-white">
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-gold-light">
-              Ladies-Only · {BUSINESS.proprietor}
+              Ladies Only · Kadapa
             </p>
             <h2 className="font-display text-2xl font-semibold">
-              Reserve Your Visit
+              Book Your Visit
             </h2>
           </div>
           <button
             type="button"
             onClick={closeBooking}
             aria-label="Close booking drawer"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-gold cursor-pointer"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition hover:border-gold"
           >
             <X className="h-4 w-4" />
           </button>
@@ -140,9 +140,9 @@ export function BookingDrawer() {
         <div className="grid grid-cols-3 gap-2 border-b border-blush-deep bg-blush p-3">
           {(
             [
-              { id: "salon", label: "Salon Slot", icon: CalendarHeart },
-              { id: "bridal", label: "Bridal", icon: Sparkles },
-              { id: "academy", label: "Academy", icon: GraduationCap },
+              { id: "salon", label: "Salon Visit", icon: CalendarHeart },
+              { id: "bridal", label: "Bridal Makeup", icon: Sparkles },
+              { id: "academy", label: "Join Academy", icon: GraduationCap },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -152,14 +152,14 @@ export function BookingDrawer() {
                 key={tab.id}
                 type="button"
                 onClick={() => setMode(tab.id)}
-                className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition cursor-pointer ${
+                className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-xs font-semibold transition ${
                   active
                     ? "bg-magenta text-white shadow-sm"
                     : "bg-white text-ink/80 hover:bg-blush-deep/60"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
-                {tab.label}
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
@@ -167,17 +167,17 @@ export function BookingDrawer() {
 
         {/* Form Body */}
         <div className="flex-1 space-y-5 p-6">
-          {/* Queued Multi-Service Selection Chips */}
+          {/* Selected Service Chips */}
           {selectedItems.length > 0 && (
             <div className="rounded-2xl border border-gold/40 bg-white p-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-magenta">
-                  Your Visit Selection ({selectedItems.length})
+                  Selected ({selectedItems.length})
                 </p>
                 <button
                   type="button"
                   onClick={clearQueuedItems}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-muted hover:text-magenta cursor-pointer"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted hover:text-magenta"
                 >
                   <Trash2 className="h-3 w-3" />
                   Clear all
@@ -194,7 +194,7 @@ export function BookingDrawer() {
                       type="button"
                       onClick={() => removeQueuedItem(item)}
                       aria-label={`Remove ${item}`}
-                      className="text-muted hover:text-magenta cursor-pointer"
+                      className="cursor-pointer text-muted hover:text-magenta"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -208,10 +208,10 @@ export function BookingDrawer() {
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
               {activeTab === "academy"
-                ? "Select Academy Course"
+                ? "Pick a Course"
                 : activeTab === "bridal"
-                ? "Select Bridal Experience"
-                : "Add Salon Service or Student Package"}
+                ? "Pick a Bridal Package"
+                : "Pick a Service or Deal"}
             </label>
             <div className="flex gap-2">
               <select
@@ -235,8 +235,8 @@ export function BookingDrawer() {
                     toggleQueuedItem(activePickerValue);
                   }
                 }}
-                title="Add to selection"
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-magenta/30 bg-blush px-3.5 text-xs font-semibold text-magenta transition hover:bg-magenta hover:text-white cursor-pointer"
+                title="Add to your list"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-magenta/30 bg-blush px-3.5 text-xs font-semibold text-magenta transition hover:bg-magenta hover:text-white"
               >
                 <Plus className="h-4 w-4" />
                 Add
@@ -259,7 +259,7 @@ export function BookingDrawer() {
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
-                Mobile Number
+                Phone Number
               </label>
               <input
                 type="tel"
@@ -275,9 +275,9 @@ export function BookingDrawer() {
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
                 {activeTab === "bridal"
-                  ? "Event / Trial Date"
+                  ? "Wedding / Event Date"
                   : activeTab === "academy"
-                  ? "Preferred Visit Date"
+                  ? "When Can You Visit?"
                   : "Preferred Date"}
               </label>
               <input
@@ -310,14 +310,14 @@ export function BookingDrawer() {
 
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
-              Additional Notes (Optional)
+              Any Notes (Optional)
             </label>
             <textarea
               rows={3}
               placeholder={
                 activeTab === "academy"
-                  ? "Ask about batch schedules, certification, or hands-on practice..."
-                  : "Share occasion details, hair length, or multiple guests..."
+                  ? "Ask about batch timings, fees, or certificate details..."
+                  : "Share any questions, hair length, or if coming with friends/family..."
               }
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -325,23 +325,23 @@ export function BookingDrawer() {
             />
           </div>
 
-          <div className="rounded-2xl border border-gold/30 bg-blush/70 p-4 text-xs text-muted space-y-1.5">
+          <div className="space-y-1.5 rounded-2xl border border-gold/30 bg-blush/70 p-4 text-xs text-muted">
             <p className="flex items-center gap-1.5 font-semibold text-ink">
               <CheckCircle2 className="h-4 w-4 text-magenta" />
-              Instant WhatsApp Confirmation · No Advance Payment Needed
+              Easy WhatsApp Booking · Pay After Your Service
             </p>
             <p>
-              Sends a clean summary directly to{" "}
+              Your message goes straight to{" "}
               <span className="font-semibold text-ink">
                 {BUSINESS.contact.phoneDisplay}
               </span>{" "}
-              for quick slot confirmation.
+              for fast confirmation.
             </p>
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="sticky bottom-0 border-t border-blush-deep bg-white p-5 space-y-2.5">
+        <div className="sticky bottom-0 space-y-2.5 border-t border-blush-deep bg-white p-5">
           <a
             href={whatsappHref}
             target="_blank"
@@ -349,7 +349,7 @@ export function BookingDrawer() {
             className="flex w-full items-center justify-center gap-2 rounded-full bg-magenta px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-magenta-dark"
           >
             <MessageCircle className="h-4 w-4" />
-            Send Request on WhatsApp
+            Send on WhatsApp
           </a>
           <a
             href={`tel:${BUSINESS.contact.phoneRaw}`}

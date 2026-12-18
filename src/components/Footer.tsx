@@ -23,30 +23,30 @@ export function Footer() {
   return (
     <footer
       id="visit"
-      className="relative overflow-hidden border-t border-gold/30 bg-obsidian pb-28 pt-16 text-white sm:pb-24 sm:pt-20"
+      className="relative overflow-hidden border-t border-gold/30 bg-obsidian pb-28 pt-14 text-white sm:pb-24 sm:pt-20"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute -left-32 top-16 h-80 w-80 rounded-full bg-magenta/15 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 bottom-20 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Pre-Footer Concierge Callout */}
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-gold/35 bg-gradient-to-r from-plum via-obsidian to-plum p-6 shadow-2xl sm:p-8 lg:flex-row lg:items-center">
+        {/* Visit Our Parlour Bento Callout */}
+        <div className="mb-10 flex flex-col items-start justify-between gap-5 rounded-3xl border border-gold/35 bg-gradient-to-r from-plum via-obsidian to-plum p-5 shadow-2xl sm:mb-12 sm:p-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
               <Sparkles className="h-3.5 w-3.5" />
-              Book Your Visit or Academy Tour
+              Visit Our Parlour
             </p>
             <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
-              Step Into Kadapa&apos;s Dedicated Ladies-Only Studio
+              Come Visit Kadapa&apos;s Friendly Ladies-Only Parlour
             </h2>
             <p className="text-sm leading-relaxed text-white/75">
-              Reserve your salon ritual, schedule a Telugu bridal consultation,
-              or visit our academy in Vishwanathapuram to meet{" "}
+              Book your salon visit, plan your wedding makeup, or drop by our
+              Vishwanathapuram academy to meet{" "}
               <span className="font-semibold text-gold-light">
                 {BUSINESS.proprietor}
               </span>{" "}
-              and our friendly team.
+              and our team.
             </p>
           </div>
 
@@ -56,30 +56,30 @@ export function Footer() {
               className="inline-flex items-center gap-2 rounded-full bg-magenta px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-rose-glow"
             >
               <CalendarHeart className="h-4 w-4" />
-              Book Appointment
+              Book Your Visit
             </InquiryButton>
             <a
               href={buildWhatsAppUrl(
-                "Hello Sussma's Fashion & Beauty! I would like to connect regarding a salon booking or academy inquiry."
+                "Hi Sussma's Fashion & Beauty! I would like to book a visit or ask about your academy."
               )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp
+              WhatsApp Us
             </a>
           </div>
         </div>
 
-        {/* Location, Landmark & Map Card */}
-        <div className="mb-14 grid gap-8 rounded-3xl border border-gold/25 bg-white/[0.03] p-6 backdrop-blur-sm sm:p-8 lg:grid-cols-12 lg:items-stretch">
-          <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
+        {/* Location, Landmark & Map Bento Card */}
+        <div className="mb-12 grid gap-6 rounded-3xl border border-gold/25 bg-white/[0.03] p-5 backdrop-blur-sm sm:mb-14 sm:gap-8 sm:p-8 lg:grid-cols-12 lg:items-stretch">
+          <div className="flex flex-col justify-between space-y-5 lg:col-span-5">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-black/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-gold-light">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-black/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-gold-light">
                   <MapPin className="h-3 w-3" />
-                  Studio Address
+                  Parlour Address
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/85">
                   <UserCheck className="h-3 w-3 text-gold-light" />
@@ -87,27 +87,28 @@ export function Footer() {
                 </span>
               </div>
 
-              <h3 className="font-display text-3xl font-semibold leading-snug text-white">
+              <h3 className="font-display text-2xl font-semibold leading-snug text-white sm:text-3xl">
                 {BUSINESS.address.street}
               </h3>
 
-              {/* Structured Address Box */}
-              <div className="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-2.5 text-sm">
+              {/* Structured Address Card */}
+              <div className="space-y-2.5 rounded-2xl border border-white/10 bg-black/40 p-4 text-sm">
                 <p className="font-medium text-white/95">
                   {BUSINESS.address.full}
                 </p>
                 <p className="inline-flex items-center gap-1.5 rounded-lg bg-magenta/15 px-2.5 py-1 text-xs font-medium text-gold-light">
-                  <Navigation className="h-3.5 w-3.5 text-magenta" />
+                  <Navigation className="h-3.5 w-3.5 shrink-0 text-magenta" />
                   Landmark: {BUSINESS.address.landmark}
                 </p>
               </div>
 
-              <div className="grid gap-3 pt-1 text-sm text-white/80 sm:grid-cols-2 lg:grid-cols-1">
-                <p className="flex items-center gap-2.5">
+              {/* 2-Column Mobile Bento Quick Contact Details */}
+              <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs text-white/85 sm:text-sm lg:grid-cols-1 lg:gap-3">
+                <p className="col-span-2 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 lg:border-0 lg:bg-transparent lg:p-0">
                   <Clock className="h-4 w-4 shrink-0 text-gold-light" />
                   <span>{BUSINESS.hours.display}</span>
                 </p>
-                <p className="flex items-center gap-2.5">
+                <p className="col-span-1 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 lg:border-0 lg:bg-transparent lg:p-0">
                   <Phone className="h-4 w-4 shrink-0 text-gold-light" />
                   <a
                     href={`tel:${BUSINESS.contact.phoneRaw}`}
@@ -116,7 +117,7 @@ export function Footer() {
                     {BUSINESS.contact.phoneDisplay}
                   </a>
                 </p>
-                <p className="flex items-center gap-2.5">
+                <p className="col-span-1 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 lg:border-0 lg:bg-transparent lg:p-0">
                   <Star className="h-4 w-4 shrink-0 fill-gold text-gold" />
                   <a
                     href={BUSINESS.links.googleProfile}
@@ -124,13 +125,13 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="hover:text-gold-light"
                   >
-                    {BUSINESS.rating.label}
+                    4.9 ★ (35 Google Reviews)
                   </a>
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <a
                 href={BUSINESS.links.googleMapsDirections}
                 target="_blank"
@@ -144,13 +145,13 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Interactive Map Frame */}
+          {/* Interactive Google Map */}
           <div className="flex flex-col overflow-hidden rounded-2xl border border-gold/30 bg-plum/40 shadow-xl lg:col-span-7">
-            <div className="relative flex-1 min-h-[280px] sm:min-h-[340px] bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.14),rgba(18,9,14,0.95))]">
+            <div className="relative min-h-[260px] flex-1 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.14),rgba(18,9,14,0.95))] sm:min-h-[340px]">
               <iframe
                 title="Sussma's Fashion & Beauty Location Map — 101/147 Vishwanathapuram, Kadapa"
                 src={BUSINESS.links.googleMapsEmbed}
-                className="relative z-10 h-full w-full min-h-[280px] border-0 sm:min-h-[340px]"
+                className="relative z-10 h-full min-h-[260px] w-full border-0 sm:min-h-[340px]"
                 loading="eager"
                 referrerPolicy="no-referrer-when-downgrade"
               />
@@ -178,15 +179,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Rich Multi-Column Directory */}
-        <div className="grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-12">
+        {/* 2-Column Mobile Bento Directory Links */}
+        <div className="grid grid-cols-2 gap-6 border-t border-white/10 pt-10 sm:gap-8 sm:pt-12 lg:grid-cols-12">
           {/* Brand & Proprietor Column */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="col-span-2 space-y-4 lg:col-span-4">
             <div className="flex items-center gap-3.5">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-gold/70 bg-black shadow-lg">
                 <Image
                   src="/images/logo.jpg"
-                  alt="Sussma's Fashion & Beauty Crest"
+                  alt="Sussma's Fashion & Beauty Logo"
                   fill
                   className="object-cover"
                 />
@@ -212,8 +213,8 @@ export function Footer() {
           </div>
 
           {/* Salon & Bridal Column */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
               Salon &amp; Bridal
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
@@ -229,31 +230,31 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/services" className="hover:text-gold-light">
-                  Manicure, Pedicure &amp; Mehndi
+                  Nails &amp; Mehndi
                 </Link>
               </li>
               <li>
                 <Link href="/#student-packages" className="hover:text-gold-light">
-                  Student Packages
+                  Student Deals
                 </Link>
               </li>
               <li>
                 <Link href="/bridal" className="hover:text-gold-light">
-                  Telugu Muhurtham Bridal
+                  Wedding Day Bridal
                 </Link>
               </li>
               <li>
                 <Link href="/bridal" className="hover:text-gold-light">
-                  Pre-Bridal Packages
+                  Pre-Wedding Care
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Academy Column */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-              Beauty &amp; Fashion Academy
+          <div className="col-span-1 lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
+              Beauty Academy
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
@@ -261,18 +262,18 @@ export function Footer() {
                   href="/academy"
                   className="inline-flex items-center gap-1.5 hover:text-gold-light"
                 >
-                  <GraduationCap className="h-3.5 w-3.5 text-gold-light" />
-                  Beauty Salon Services
+                  <GraduationCap className="h-3.5 w-3.5 shrink-0 text-gold-light" />
+                  Beauty Parlour Course
                 </Link>
               </li>
               <li>
                 <Link href="/academy" className="hover:text-gold-light">
-                  Advanced Haircuts &amp; Styling
+                  Haircut &amp; Styling
                 </Link>
               </li>
               <li>
                 <Link href="/academy" className="hover:text-gold-light">
-                  Fashion Designing Program
+                  Fashion &amp; Tailoring
                 </Link>
               </li>
               <li>
@@ -280,23 +281,23 @@ export function Footer() {
                   mode="academy"
                   className="text-left font-medium text-gold-light hover:underline"
                 >
-                  Request Batch &amp; Syllabus →
+                  Ask About Next Batch →
                 </InquiryButton>
               </li>
             </ul>
           </div>
 
-          {/* Follow & Connect Column */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-              Follow &amp; Connect
+          {/* Follow & Review Column */}
+          <div className="col-span-2 lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
+              Follow &amp; Review
             </h3>
-            <div className="mt-4 space-y-3 text-sm text-white/75">
+            <div className="mt-4 grid grid-cols-1 gap-3 text-sm text-white/75 sm:grid-cols-2 lg:grid-cols-1">
               <a
                 href={BUSINESS.links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 transition hover:border-gold/40 hover:text-gold-light"
+                className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5 transition hover:border-gold/40 hover:text-gold-light"
               >
                 <InstagramIcon className="h-4 w-4 shrink-0 text-magenta" />
                 <span className="truncate font-medium">
@@ -308,7 +309,7 @@ export function Footer() {
                 href={BUSINESS.links.reviewSmartUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-gold/10 px-3.5 py-2.5 text-xs font-semibold text-gold-light transition hover:bg-gold hover:text-obsidian"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-gold/30 bg-gold/10 px-3.5 py-2.5 text-xs font-semibold text-gold-light transition hover:bg-gold hover:text-obsidian"
               >
                 <span className="inline-flex items-center gap-2">
                   <Star className="h-3.5 w-3.5 fill-current" />
@@ -320,8 +321,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Location Strip */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/20 pt-6 text-center text-xs text-white/55 lg:flex-row lg:text-left">
+        {/* Bottom Copyright & MOMO IT TECHNOLOGIES Credit */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gold/20 pt-6 text-center text-xs text-white/55 sm:mt-12 lg:flex-row lg:text-left">
           <p>
             © {new Date().getFullYear()} {BUSINESS.name} · Proprietor:{" "}
             <span className="text-white/80">{BUSINESS.proprietor}</span>

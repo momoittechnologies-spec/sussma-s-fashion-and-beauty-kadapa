@@ -11,38 +11,38 @@ export const CLIENT_REVIEWS: ClientReview[] = [
   {
     id: "rev-1",
     author: "Lakshmi P.",
-    serviceTag: "Bridal Makeover · Kadapa",
+    serviceTag: "Bridal Makeup · Kadapa",
     rating: 5,
-    highlight: "Flawless Bridal Work",
+    highlight: "Neat Bridal Work",
     quote:
-      "Booked my wedding makeover at Sussma's and felt completely at ease. The base stayed fresh through every ritual and the saree draping with temple jewellery was effortless.",
+      "Booked my wedding makeup at Sussma's and felt completely comfortable. My makeup stayed fresh through every ritual, and the saree draping and jewellery pinning were so neat.",
   },
   {
     id: "rev-2",
     author: "Swapna R.",
     serviceTag: "Haircut & Facial",
     rating: 5,
-    highlight: "Friendly Staff & Clean Studio",
+    highlight: "Kind Staff & Clean Parlour",
     quote:
-      "Very welcoming, ladies-only atmosphere in Vishwanathapuram. The staff listens patiently, coordinates smoothly without waiting, and takes genuine care of your skin and hair.",
+      "Such a warm, ladies-only parlour in Vishwanathapuram. The staff listens patiently, works smoothly without long waits, and takes real care of your skin and hair.",
   },
   {
     id: "rev-3",
     author: "Anusha K.",
     serviceTag: "Academy Student",
     rating: 5,
-    highlight: "Supportive Practical Training",
+    highlight: "Helpful Hands-On Training",
     quote:
-      "Joining the beauty and fashion course gave me real confidence. Every haircut and makeup technique was demonstrated step by step until I got it right.",
+      "Joining the beauty and tailoring course gave me real confidence. Every haircut and makeup step was shown clearly until I could do it well on my own.",
   },
   {
     id: "rev-4",
     author: "Divya M.",
-    serviceTag: "Bridal Party & Mehndi",
+    serviceTag: "Family Makeup & Mehndi",
     rating: 5,
-    highlight: "Smooth Coordination",
+    highlight: "Ready Right on Time",
     quote:
-      "Our entire family booked hair styling, mehndi, and party makeup together. Everyone looked radiant and we were ready right on schedule.",
+      "Our whole family booked hairstyles, mehndi, and party makeup together. Everyone looked lovely and we were all ready right on time.",
   },
 ];
 
@@ -60,74 +60,74 @@ export interface LookbookItem {
 export const LOOKBOOK_ITEMS: LookbookItem[] = [
   {
     id: "look-1",
-    title: "Regal Telugu Muhurtham Bridal",
+    title: "Traditional Telugu Bridal Look",
     category: "Bridal",
-    tag: "HD Base & Jadai",
+    tag: "Wedding Makeup & Jadai",
     image: "/images/bridal-muhurtham.jpg",
     caption:
-      "Warm gold-terracotta eyes, sweat-resistant HD base, Kanjivaram draping & fresh jasmine floral jadai.",
+      "Soft golden eyes, fresh long-lasting makeup, neat Kanjivaram saree draping, and a fresh jasmine flower jadai.",
   },
   {
     id: "look-2",
-    title: "Editorial Berry & Gold Glam",
+    title: "Engagement & Reception Glam",
     category: "Bridal",
-    tag: "Reception & Engagement",
+    tag: "Party & Reception",
     image: "/images/hero-bridal.jpg",
     caption:
-      "Flash-friendly sculpted radiance and soft shimmer eyes tailored for evening receptions & Nischitartham.",
+      "Bright, photo-ready glow and soft shimmer eyes made for evening receptions and engagement functions.",
   },
   {
     id: "look-3",
-    title: "Glossy Layered Waves & Color",
+    title: "Layered Haircut & Soft Waves",
     category: "Hair",
-    tag: "Cut & Blowout",
+    tag: "Haircut & Styling",
     image: "/images/hair-studio.jpg",
     caption:
-      "Face-framing layers, dimensional color tone, and bouncy salon blowout crafted for natural movement.",
+      "Soft face-framing layers, natural hair color, and a bouncy blow-dry for easy everyday styling.",
   },
   {
     id: "look-4",
-    title: "Silk-Smooth Hair Spa & Repair",
+    title: "Smooth & Silky Hair Spa",
     category: "Hair",
-    tag: "Cysteine · Botox · Spa",
+    tag: "Hair Spa & Repair",
     image: "/images/hero-beauty.jpg",
     caption:
-      "Deep-conditioning scalp ritual and frizz-control finish for lustrous, easy-to-manage everyday hair.",
+      "Deep conditioning hair spa and frizz-control care to leave hair soft, shiny, and easy to comb.",
   },
   {
     id: "look-5",
-    title: "Luminous Pre-Bridal Glow Facial",
+    title: "Fresh Pre-Wedding Glow Facial",
     category: "Skin & Spa",
-    tag: "Herbal & Glow Care",
+    tag: "Herbal & Glow Facial",
     image: "/images/hero-beauty.jpg",
     caption:
-      "Gentle herbal and salon-grade skin assessment, lymphatic massage, and de-tan brightening before big occasions.",
+      "Gentle herbal and salon facials, soothing face massage, and tan removal for a natural glow before big days.",
   },
   {
     id: "look-6",
-    title: "Dewy Pellikooturu & Body Polishing",
+    title: "Relaxing Body Spa & Haldi Prep",
     category: "Skin & Spa",
-    tag: "Private Ladies Suite",
+    tag: "Private Ladies Room",
     image: "/images/hero-bridal.jpg",
     caption:
-      "Relaxing aromatic body spa, hygienic grooming, and breathable hydration in complete ladies-only privacy.",
+      "Calming full-body scrub, clean waxing, and soft skin care in complete ladies-only privacy.",
   },
   {
     id: "look-7",
-    title: "Hands-On Bridal & Hair Mastery",
+    title: "Real Parlour Practice Classes",
     category: "Academy",
-    tag: "Live Studio Practice",
+    tag: "Hands-On Training",
     image: "/images/hair-studio.jpg",
     caption:
-      "Step-by-step live demonstrations in precision haircuts, bridal styling, and client consultation skills.",
+      "Step-by-step live demos in haircuts, bridal hairstyles, and friendly client care for women learners.",
   },
   {
     id: "look-8",
-    title: "Sussma's Certified Academy Seal",
+    title: "Sussma's Certified Academy",
     category: "Academy",
-    tag: "Career & Boutique Track",
+    tag: "Beauty & Tailoring",
     image: "/images/logo.jpg",
     caption:
-      "Empowering women in Vishwanathapuram, Kadapa with practical Beauty Salon & Fashion Designing certification.",
+      "Helping women in Vishwanathapuram, Kadapa learn Beauty Parlour and Fashion & Tailoring skills with a certificate.",
   },
 ];

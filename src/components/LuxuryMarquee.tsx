@@ -2,22 +2,22 @@ import Link from "next/link";
 
 const MARQUEE_ITEMS = [
   {
-    text: "100% Ladies-Only Studio",
+    text: "100% Ladies Only",
     href: "/services",
     serif: false,
   },
   {
-    text: "Telugu Muhurtham Bridal Artistry",
+    text: "Wedding & Bridal Makeup",
     href: "/bridal",
     serif: true,
   },
   {
-    text: "Student Packages from ₹599",
+    text: "Student Deals from ₹599",
     href: "/#student-packages",
     serif: false,
   },
   {
-    text: "Hair Spa · Cysteine · Nanoplastia",
+    text: "Haircuts · Facials · Hair Spa",
     href: "/services",
     serif: true,
   },
@@ -27,17 +27,17 @@ const MARQUEE_ITEMS = [
     serif: false,
   },
   {
-    text: "Beauty & Fashion Designing Academy",
+    text: "Learn Beauty & Tailoring",
     href: "/academy",
     serif: true,
   },
   {
-    text: "Crystal Manicure & Bridal Mehndi",
+    text: "Mehndi · Manicure · Pedicure",
     href: "/services",
     serif: false,
   },
   {
-    text: "Vishwanathapuram · Open Daily 10 AM – 8 PM",
+    text: "Open Daily 10 AM – 8 PM",
     href: "/#visit",
     serif: true,
   },
@@ -60,7 +60,7 @@ function MarqueeTrack({ hidden = false }: { hidden?: boolean }) {
             className={
               item.serif
                 ? "whitespace-nowrap font-display text-lg italic tracking-wide text-gold-light transition hover:text-white sm:text-xl"
-                : "whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.24em] text-white/90 transition hover:text-gold-light sm:text-xs"
+                : "whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90 transition hover:text-gold-light sm:text-xs"
             }
           >
             {item.text}

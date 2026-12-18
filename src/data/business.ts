@@ -20,10 +20,10 @@ export const BUSINESS = {
     "Kadapa",
     "Andhra Pradesh",
   ],
-  tagline: "Ladies-Only Beauty Salon, Bridal Studio & Fashion Academy",
+  tagline: "Ladies Beauty Parlour, Bridal Studio & Training Academy",
   description:
-    "A premier ladies-only beauty salon, bridal makeover studio, and certified fashion & beauty academy in Vishwanathapuram, Kadapa. Open daily 10:00 AM – 8:00 PM.",
-  ladiesOnlyBadge: "100% Ladies-Only Studio & Academy",
+    "A warm, 100% ladies-only beauty parlour, bridal makeup studio, and beauty & tailoring academy in Vishwanathapuram, Kadapa. Open daily from 10:00 AM to 8:00 PM.",
+  ladiesOnlyBadge: "100% Ladies-Only Parlour & Academy",
   address: {
     doorNo: "101/147",
     street: "101/147, Vishwanathapuram",
@@ -64,12 +64,12 @@ export const BUSINESS = {
     reels: [
       {
         id: "C7uFSjAPgj6",
-        title: "Bridal & Glam Transformation Reel",
+        title: "Bridal Makeup & Saree Look Reel",
         url: "https://www.instagram.com/reel/C7uFSjAPgj6/",
       },
       {
         id: "DaPzy3LS1s0",
-        title: "Salon Craft & Makeover Showcase",
+        title: "Salon Makeover Video",
         url: "https://www.instagram.com/reel/DaPzy3LS1s0/",
       },
     ],

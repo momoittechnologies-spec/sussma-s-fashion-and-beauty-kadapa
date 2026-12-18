@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   Award,
   BookOpen,
+  CalendarClock,
   CheckCircle2,
   ChevronRight,
   Compass,
@@ -20,8 +21,8 @@ import { FaqSection } from "@/components/FaqSection";
 import { BrandDivider } from "@/components/BrandDivider";
 import { Reveal } from "@/components/Reveal";
 
-const ACADEMY_TITLE = "Beauty & Fashion Designing Academy in Kadapa";
-const ACADEMY_DESCRIPTION = `Ladies-only training academy at ${BUSINESS.name} in Viswanathapuram, Kadapa. Courses in beauty salon services, advanced haircuts, and fashion designing.`;
+const ACADEMY_TITLE = "Beauty Parlour & Fashion Tailoring Academy in Kadapa";
+const ACADEMY_DESCRIPTION = `Ladies-only training academy at ${BUSINESS.name} in Vishwanathapuram, Kadapa. Practical courses in beauty parlour services, haircuts & styling, and fashion & tailoring.`;
 
 export const metadata: Metadata = {
   title: ACADEMY_TITLE,
@@ -40,47 +41,54 @@ export const metadata: Metadata = {
 const ACADEMY_AT_A_GLANCE = [
   {
     icon: BookOpen,
-    label: "Curriculum",
-    value: "3 Career Tracks",
+    label: "Courses",
+    value: "3 Practical Courses",
   },
   {
     icon: ShieldCheck,
-    label: "Training Format",
-    value: "100% Ladies-Only Practical Training",
+    label: "Space",
+    value: "100% Ladies Only",
   },
   {
     icon: Users,
-    label: "Admissions",
-    value: "Beginner-Friendly Batches",
+    label: "Who Can Join",
+    value: "Beginners Welcome",
   },
   {
     icon: Award,
-    label: "Completion",
+    label: "On Finish",
     value: "Certificate Included",
   },
 ];
 
-const ADMISSION_STEPS = [
+const HOW_TO_JOIN_STEPS = [
   {
     step: "Step 01",
     icon: Compass,
-    title: "Studio Tour & Counseling",
+    title: "Visit or Message",
     description:
-      "Visit our Viswanathapuram studio or message us on WhatsApp for one-on-one counseling, track selection, and batch timing options suited to your schedule.",
+      "Visit our Vishwanathapuram parlour or send a WhatsApp message to see the space and pick your course.",
   },
   {
     step: "Step 02",
-    icon: Scissors,
-    title: "Hands-On Kit & Live Practice",
+    icon: CalendarClock,
+    title: "Pick Your Batch",
     description:
-      "Learn step by step in a 100% ladies-only classroom using salon-grade tools, guided demonstrations, mannequin drills, and practical studio exercises.",
+      "Choose easy weekday or weekend batch timings between 10 AM and 8 PM that fit your home or college routine.",
   },
   {
     step: "Step 03",
-    icon: Award,
-    title: "Certification & Career Guidance",
+    icon: Scissors,
+    title: "Practice Live",
     description:
-      "Graduate with your Sussma's Academy completion certificate alongside practical portfolio guidance, client consultation skills, and salon or boutique readiness.",
+      "Learn step by step in a friendly ladies-only room with real salon tools and hands-on practice.",
+  },
+  {
+    step: "Step 04",
+    icon: Award,
+    title: "Get Certified",
+    description:
+      "Earn your course certificate plus guidance to find a salon job or start your own parlour or boutique.",
   },
 ];
 
@@ -93,11 +101,11 @@ export default function AcademyPage() {
           { name: "Academy", path: "/academy" },
         ]}
       />
-      <section className="bg-obsidian py-14 text-white sm:py-20">
+      <section className="bg-obsidian py-12 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-2 text-xs font-medium text-white/65"
+            className="mb-5 flex items-center gap-2 text-xs font-medium text-white/65"
           >
             <Link href="/" className="transition hover:text-gold-light">
               Home
@@ -106,46 +114,45 @@ export default function AcademyPage() {
             <span className="text-gold-light">Academy</span>
           </nav>
 
-          <div className="max-w-3xl space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-4 py-1.5 text-xs font-semibold text-gold-light">
+          <div className="max-w-3xl space-y-4 sm:space-y-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-gold-light">
               <GraduationCap className="h-4 w-4" />
-              Ladies-Only Academy · Viswanathapuram, Kadapa
+              Ladies-Only Academy · Vishwanathapuram, Kadapa
             </span>
-            <h1 className="font-display text-4xl font-semibold sm:text-6xl">
-              Learn Professional Beauty, Hair &amp; Fashion Designing
+            <h1 className="font-display text-4xl font-semibold leading-tight sm:text-6xl">
+              Learn Beauty Parlour, Hair &amp; Tailoring Skills
             </h1>
-            <p className="text-base leading-relaxed text-white/80 sm:text-lg">
-              Build practical, income-ready artistry in a supportive ladies-only
-              environment. Whether you want to work in an upscale salon or launch
-              your own beauty studio or boutique in Kadapa, our structured
-              programs guide you step by step.
+            <p className="text-sm leading-relaxed text-white/80 sm:text-lg">
+              Build real, job-ready skills in a warm ladies-only space. Whether
+              you want to work in a salon or start your own beauty parlour or
+              boutique in Kadapa, we teach everything step by step.
             </p>
-            <div className="pt-2">
+            <div className="pt-1">
               <InquiryButton
                 mode="academy"
                 className="inline-flex items-center gap-2 rounded-full bg-magenta px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-rose-glow"
               >
                 <GraduationCap className="h-4 w-4" />
-                Request Batch &amp; Enrollment Details
+                Ask About Next Batch
               </InquiryButton>
             </div>
           </div>
 
-          {/* AEO Academy At-a-Glance */}
+          {/* 2-Column Mobile Bento At-a-Glance */}
           <dl
             aria-label="Academy at a glance"
-            className="mt-10 grid gap-4 border-t border-white/10 pt-7 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-8 grid grid-cols-2 gap-3 border-t border-white/10 pt-6 sm:mt-10 sm:gap-4 sm:pt-7 lg:grid-cols-4"
           >
             {ACADEMY_AT_A_GLANCE.map((fact) => {
               const Icon = fact.icon;
               return (
                 <div
                   key={fact.label}
-                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"
+                  className="flex min-w-0 items-start gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:gap-3 sm:p-4"
                 >
                   <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-light">
+                  <div className="min-w-0">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.15em] text-gold-light sm:text-[11px]">
                       {fact.label}
                     </dt>
                     <dd className="mt-1 text-xs font-medium leading-relaxed text-white/85">
@@ -157,17 +164,20 @@ export default function AcademyPage() {
             })}
           </dl>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {ACADEMY_PILLARS.map((pillar) => (
+          {/* Course Pillars Bento */}
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 md:grid-cols-3">
+            {ACADEMY_PILLARS.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5"
+                className={`min-w-0 rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5 ${
+                  idx === 2 ? "col-span-2 md:col-span-1" : "col-span-1"
+                }`}
               >
                 <ShieldCheck className="h-5 w-5 text-gold-light" />
-                <h2 className="mt-3 font-display text-2xl font-semibold">
+                <h2 className="mt-2.5 font-display text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
                   {pillar.title}
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/75">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-white/75 sm:text-xs">
                   {pillar.description}
                 </p>
               </div>
@@ -176,46 +186,46 @@ export default function AcademyPage() {
         </div>
       </section>
 
-      {/* 3-Step Admission & Mentorship Journey */}
+      {/* 2x2 Mobile Bento "How to Join" */}
       <section className="border-b border-blush-deep bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
-                How Enrollment Works
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
+                How to Join
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-5xl">
-                3-Step Admission &amp; Mentorship Journey
+                4 Simple Steps to Start Learning
               </h2>
             </div>
             <InquiryButton
               mode="academy"
-              item="Studio Tour & Career Counseling"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-magenta/35 bg-blush/60 px-5 py-2.5 text-sm font-semibold text-magenta transition hover:bg-magenta hover:text-white"
+              item="Free Studio Tour & Batch Counseling"
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-magenta/35 bg-blush/60 px-5 py-2.5 text-xs font-semibold text-magenta transition hover:bg-magenta hover:text-white sm:text-sm"
             >
               <GraduationCap className="h-4 w-4" />
-              Book Free Counseling Visit
+              Book a Free Visit
             </InquiryButton>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {ADMISSION_STEPS.map((item, idx) => {
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
+            {HOW_TO_JOIN_STEPS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.step} delayMs={idx * 80}>
-                  <article className="relative flex h-full flex-col rounded-3xl border border-blush-deep bg-ivory p-7 shadow-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blush text-magenta">
-                        <Icon className="h-5 w-5" />
+                <Reveal key={item.step} delayMs={idx * 75}>
+                  <article className="relative flex h-full min-w-0 flex-col rounded-3xl border border-blush-deep bg-ivory p-4 shadow-sm sm:p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-blush text-magenta sm:h-11 sm:w-11">
+                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </span>
-                      <span className="rounded-full border border-gold/40 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-magenta">
+                      <span className="rounded-full border border-gold/40 bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-magenta sm:px-3 sm:text-[11px]">
                         {item.step}
                       </span>
                     </div>
-                    <h3 className="mt-5 font-display text-2xl font-semibold text-ink">
+                    <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink sm:mt-5 sm:text-2xl">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-muted sm:mt-2 sm:text-sm">
                       {item.description}
                     </p>
                   </article>
@@ -228,23 +238,23 @@ export default function AcademyPage() {
 
       <BrandDivider theme="light" />
 
-      {/* Detailed Course Syllabi */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6">
+      {/* Detailed Course Cards */}
+      <section className="py-14 sm:py-24">
+        <div className="mx-auto max-w-7xl space-y-8 px-4 sm:space-y-10 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
-              Certified Programs
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
+              Our Courses
             </p>
-            <h2 className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
-              Course Syllabi &amp; Practical Outcomes
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-5xl">
+              What You Will Learn in Each Course
             </h2>
           </div>
 
           {ACADEMY_COURSES.map((course, index) => (
             <Reveal key={course.id} delayMs={index * 60}>
-              <article className="grid overflow-hidden rounded-[2rem] border border-blush-deep bg-white shadow-sm lg:grid-cols-12">
+              <article className="grid overflow-hidden rounded-3xl border border-blush-deep bg-white shadow-sm lg:grid-cols-12">
                 <div
-                  className={`relative min-h-[260px] bg-obsidian lg:col-span-5 ${
+                  className={`relative min-h-[220px] bg-obsidian sm:min-h-[260px] lg:col-span-5 ${
                     index % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
@@ -255,17 +265,17 @@ export default function AcademyPage() {
                     className="object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-                  <span className="absolute left-5 top-5 rounded-full border border-gold/50 bg-obsidian/90 px-3.5 py-1 text-xs font-semibold text-gold-light">
+                  <span className="absolute left-4 top-4 rounded-full border border-gold/50 bg-obsidian/90 px-3 py-1 text-[11px] font-semibold text-gold-light sm:left-5 sm:top-5 sm:px-3.5 sm:text-xs">
                     {course.badge}
                   </span>
                 </div>
 
-                <div className="space-y-5 p-6 sm:p-10 lg:col-span-7">
+                <div className="space-y-5 p-5 sm:p-10 lg:col-span-7">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-widest text-magenta">
                       {course.duration} · {course.format}
                     </p>
-                    <h3 className="mt-1.5 font-display text-3xl font-semibold text-ink sm:text-4xl">
+                    <h3 className="mt-1.5 font-display text-2xl font-semibold text-ink sm:text-4xl">
                       {course.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -293,7 +303,7 @@ export default function AcademyPage() {
 
                     <div>
                       <h4 className="text-xs font-semibold uppercase tracking-wider text-ink">
-                        Career Outcomes
+                        What You Can Do Next
                       </h4>
                       <ul className="mt-3 space-y-2">
                         {course.outcomes.map((out) => (
@@ -312,7 +322,7 @@ export default function AcademyPage() {
                         item={course.title}
                         className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-obsidian px-5 py-3 text-sm font-semibold text-gold-light transition hover:bg-magenta hover:text-white"
                       >
-                        Enquire for {course.title}
+                        Ask About Next Batch
                       </InquiryButton>
                     </div>
                   </div>

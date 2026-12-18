@@ -11,8 +11,8 @@ export const STUDENT_PACKAGES: StudentPackage[] = [
   {
     id: "student-599",
     price: "₹599",
-    title: "Cut & Brow Refresh",
-    tag: "Everyday Essential",
+    title: "Haircut & Brow Deal",
+    tag: "Daily Essential",
     includes: [
       "Eyebrow shaping",
       "Hair Wash & Conditioner",
@@ -22,8 +22,8 @@ export const STUDENT_PACKAGES: StudentPackage[] = [
   {
     id: "student-999",
     price: "₹999",
-    title: "Glow & Smooth Combo",
-    tag: "Campus Favorite",
+    title: "Facial & Waxing Deal",
+    tag: "Student Favorite",
     includes: [
       "Eyebrow shaping",
       "Hand or Half-Leg Waxing",
@@ -33,8 +33,8 @@ export const STUDENT_PACKAGES: StudentPackage[] = [
   {
     id: "student-1399",
     price: "₹1,399",
-    title: "Crystal Care & Grooming",
-    tag: "Complete Care",
+    title: "Manicure / Pedicure Deal",
+    tag: "Full Grooming",
     includes: [
       "Face Wax",
       "Underarms Waxing",
@@ -45,7 +45,7 @@ export const STUDENT_PACKAGES: StudentPackage[] = [
   {
     id: "student-1499",
     price: "₹1,499",
-    title: "Hair Spa & Style Retreat",
+    title: "Hair Spa & Cut Deal",
     tag: "Best Value",
     includes: [
       "Nourishing Hair Spa",
@@ -57,8 +57,8 @@ export const STUDENT_PACKAGES: StudentPackage[] = [
   {
     id: "student-4999",
     price: "₹4,999",
-    title: "Luxury Hair Transformation",
-    tag: "Signature Smoothing & Repair",
+    title: "Smooth & Silky Hair Treatment",
+    tag: "Special Hair Repair",
     includes: [
       "Choice of Cysteine Treatment, Nanoplastia Treatment, or Hair Botox Treatment",
     ],

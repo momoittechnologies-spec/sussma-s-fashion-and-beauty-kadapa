@@ -52,34 +52,33 @@ export function FaqSection({
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-blush-deep bg-ivory py-16 sm:py-24"
+      className="border-t border-blush-deep bg-ivory py-14 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
               <HelpCircle className="h-3.5 w-3.5" />
-              Quick Answers · Kadapa Local Guide
+              Helpful Answers · Kadapa
             </p>
             <h2
               id="faq-heading"
-              className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl"
+              className="mt-2 font-display text-3xl font-semibold text-ink sm:text-5xl"
             >
-              Frequently Asked Questions
+              Common Questions
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              Clear answers about appointments, our ladies-only Vishwanathapuram
-              &amp; Utukuru studio policy, bridal prep timelines, and academy
-              batches.
+              Quick answers about walk-ins, our ladies-only parlour in
+              Vishwanathapuram &amp; Utukuru, bridal prep, and beauty classes.
             </p>
           </div>
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Simple Category Tabs */}
         <div
           role="tablist"
-          aria-label="Filter FAQs by category"
-          className="mt-8 flex flex-wrap gap-2"
+          aria-label="Filter questions by topic"
+          className="mt-6 flex flex-wrap gap-2 sm:mt-8"
         >
           {FILTER_OPTIONS.map((category) => {
             const isActive = activeCategory === category;
@@ -102,8 +101,8 @@ export function FaqSection({
           })}
         </div>
 
-        {/* Semantic Q&A Accordion List */}
-        <dl className="mt-8 space-y-3">
+        {/* Semantic Q&A Accordion List with Schema.org Microdata */}
+        <dl className="mt-6 space-y-3 sm:mt-8">
           {visibleItems.map((item) => {
             const isOpen = openId === item.id;
             const triggerId = `faq-trigger-${item.id}`;
@@ -114,10 +113,10 @@ export function FaqSection({
                 key={item.id}
                 itemScope
                 itemType="https://schema.org/Question"
-                className={`overflow-hidden rounded-2xl border transition ${
+                className={`overflow-hidden rounded-3xl border transition ${
                   isOpen
                     ? "border-gold/60 bg-white shadow-md shadow-magenta/5"
-                    : "border-blush-deep bg-white/80 hover:border-magenta/30 hover:bg-white"
+                    : "border-blush-deep bg-white/85 hover:border-magenta/30 hover:bg-white"
                 }`}
               >
                 <dt>
@@ -128,7 +127,7 @@ export function FaqSection({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5"
                     >
                       <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
                         <span className="inline-flex w-fit shrink-0 rounded-full border border-blush-deep bg-blush px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-magenta">
@@ -136,7 +135,7 @@ export function FaqSection({
                         </span>
                         <span
                           itemProp="name"
-                          className="font-display text-xl font-semibold text-ink sm:text-2xl"
+                          className="font-display text-lg font-semibold leading-snug text-ink sm:text-2xl"
                         >
                           {item.question}
                         </span>
@@ -168,7 +167,7 @@ export function FaqSection({
                   itemType="https://schema.org/Answer"
                   className={
                     isOpen
-                      ? "border-t border-blush px-5 pb-5 pt-4 text-sm leading-relaxed text-muted sm:px-6 sm:pb-6 sm:text-[15px] animate-fade-up"
+                      ? "border-t border-blush px-4 pb-4 pt-3.5 text-sm leading-relaxed text-muted sm:px-6 sm:pb-6 sm:pt-4 sm:text-[15px] animate-fade-up"
                       : "hidden"
                   }
                 >
@@ -179,10 +178,9 @@ export function FaqSection({
           })}
         </dl>
 
-        {/* Helpful Internal Navigation Note */}
-        <p className="mt-6 rounded-2xl border border-blush-deep bg-blush/50 px-5 py-3.5 text-xs leading-relaxed text-muted sm:text-sm">
-          Looking for full treatment menus, wedding prep checklists, or career
-          syllabi? Explore our{" "}
+        {/* Quick Page Links */}
+        <p className="mt-6 rounded-2xl border border-blush-deep bg-blush/50 px-4 py-3.5 text-xs leading-relaxed text-muted sm:px-5 sm:text-sm">
+          Want to see more? Check out our{" "}
           <Link
             href="/services"
             className="font-semibold text-magenta underline decoration-magenta/35 underline-offset-4 transition hover:text-magenta-dark"
@@ -194,30 +192,30 @@ export function FaqSection({
             href="/bridal"
             className="font-semibold text-magenta underline decoration-magenta/35 underline-offset-4 transition hover:text-magenta-dark"
           >
-            Bridal Studio
+            Bridal Makeup
           </Link>
           , or{" "}
           <Link
             href="/academy"
             className="font-semibold text-magenta underline decoration-magenta/35 underline-offset-4 transition hover:text-magenta-dark"
           >
-            Beauty &amp; Fashion Academy
+            Beauty Academy
           </Link>
           .
         </p>
 
-        {/* Bottom WhatsApp CTA */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-3xl border border-gold/30 bg-obsidian p-6 text-white shadow-xl sm:flex-row sm:items-center sm:p-8">
+        {/* Bottom WhatsApp Bento Banner */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl border border-gold/30 bg-obsidian p-5 text-white shadow-xl sm:mt-8 sm:flex-row sm:items-center sm:p-8">
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-              Personal Studio Guidance
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
+              Quick Help
             </p>
             <h3 className="font-display text-2xl font-semibold sm:text-3xl">
-              Still have a question? Chat on WhatsApp
+              Still Have a Question? Message Us
             </h3>
             <p className="text-sm text-white/75">
-              Message our ladies-only desk for slot availability, bridal date
-              checks, or academy batch timings.
+              Ask our friendly team on WhatsApp about free slots, bridal dates,
+              or next academy batch timings.
             </p>
           </div>
 
@@ -228,7 +226,7 @@ export function FaqSection({
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-magenta px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-magenta/25 transition hover:bg-rose-glow"
           >
             <MessageCircle className="h-4 w-4" />
-            Chat on WhatsApp
+            WhatsApp Us
           </a>
         </div>
       </div>
